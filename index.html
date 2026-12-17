@@ -2090,6 +2090,23 @@ document.querySelectorAll('.nav-item').forEach(item => {
 syncNavGroups();
 
 // ---------------- DATA LISTENERS ----------------
+// A refused or failed read still counts as finished, so the page stops shimmering.
+function loadFailed(path, key, err){
+  console.error('Could not load ' + path, err);
+  dataLoaded[key] = true;
+  let box = document.getElementById('load-errors');
+  if (!box){
+    box = document.createElement('div');
+    box.id = 'load-errors';
+    box.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;padding:12px;background:#8b1e1e;color:#fff;border-radius:8px;font-size:13px;max-height:40vh;overflow:auto;';
+    document.body.appendChild(box);
+  }
+  const line = document.createElement('div');
+  line.textContent = 'Could not load ' + path + ': ' + (err.code || err.message);
+  box.appendChild(line);
+  renderAllPages();
+}
+
 let listenersStarted = false;
 function startDataListeners(){
   if (listenersStarted) return;
@@ -2108,14 +2125,14 @@ function startDataListeners(){
     dataLoaded.facilitators = true;
     renderFacilitatorSelects();
     renderAllPages();
-  });
+  }, (err) => loadFailed('lmis_facilitators', 'facilitators', err));
 
   onValue(ref(db, 'lmis_courses'), (snap) => {
     cachedCourses = snap.val() || {};
     dataLoaded.courses = true;
     renderCourseSelects();
     renderAllPages();
-  });
+  }, (err) => loadFailed('lmis_courses', 'courses', err));
 
   onValue(ref(db, 'lmis_learners'), (snap) => {
     cachedLearners = snap.val() || {};
@@ -2123,110 +2140,110 @@ function startDataListeners(){
     renderMessageLearnerSelect();
     renderInterventionLearnerSelect();
     renderAllPages();
-  });
+  }, (err) => loadFailed('lmis_learners', 'learners', err));
 
   onValue(ref(db, 'lmis_enrollments'), (snap) => {
     cachedEnrollments = snap.val() || {};
     dataLoaded.enrollments = true;
     renderAllPages();
-  });
+  }, (err) => loadFailed('lmis_enrollments', 'enrollments', err));
 
   onValue(ref(db, 'lmis_poe_items'), (snap) => {
     cachedPoeItems = snap.val() || {};
     dataLoaded.poeItems = true;
     renderPoeCourseSelects();
     renderAllPages();
-  });
+  }, (err) => loadFailed('lmis_poe_items', 'poeItems', err));
 
   onValue(ref(db, 'lmis_poe_status'), (snap) => {
     cachedPoeStatus = snap.val() || {};
     dataLoaded.poeStatus = true;
     renderAllPages();
-  });
+  }, (err) => loadFailed('lmis_poe_status', 'poeStatus', err));
 
   onValue(ref(db, 'lmis_enquiries'), (snap) => {
     cachedEnquiries = snap.val() || {};
     dataLoaded.enquiries = true;
     renderAllPages();
-  });
+  }, (err) => loadFailed('lmis_enquiries', 'enquiries', err));
 
   onValue(ref(db, 'lmis_applications'), (snap) => {
     cachedApplications = snap.val() || {};
     dataLoaded.applications = true;
     renderAllPages();
-  });
+  }, (err) => loadFailed('lmis_applications', 'applications', err));
 
   onValue(ref(db, 'lmis_announcements'), (snap) => {
     cachedAnnouncements = snap.val() || {};
     dataLoaded.announcements = true;
     renderAllPages();
-  });
+  }, (err) => loadFailed('lmis_announcements', 'announcements', err));
 
   onValue(ref(db, 'lmis_messages'), (snap) => {
     cachedMessages = snap.val() || {};
     dataLoaded.messages = true;
     renderAllPages();
-  });
+  }, (err) => loadFailed('lmis_messages', 'messages', err));
 
   onValue(ref(db, 'lmis_interventions'), (snap) => {
     cachedInterventions = snap.val() || {};
     dataLoaded.interventions = true;
     renderAllPages();
-  });
+  }, (err) => loadFailed('lmis_interventions', 'interventions', err));
 
   onValue(ref(db, 'lmis_modules'), (snap) => {
     cachedModules = snap.val() || {};
     dataLoaded.modules = true;
     renderAllPages();
-  });
+  }, (err) => loadFailed('lmis_modules', 'modules', err));
 
   onValue(ref(db, 'lmis_topics'), (snap) => {
     cachedTopics = snap.val() || {};
     dataLoaded.topics = true;
     renderAllPages();
-  });
+  }, (err) => loadFailed('lmis_topics', 'topics', err));
 
   onValue(ref(db, 'lmis_lessons'), (snap) => {
     cachedLessons = snap.val() || {};
     dataLoaded.lessons = true;
     renderAllPages();
-  });
+  }, (err) => loadFailed('lmis_lessons', 'lessons', err));
 
   onValue(ref(db, 'lmis_sessions'), (snap) => {
     cachedSessions = snap.val() || {};
     dataLoaded.sessions = true;
     renderAllPages();
-  });
+  }, (err) => loadFailed('lmis_sessions', 'sessions', err));
 
   onValue(ref(db, 'lmis_attendance'), (snap) => {
     cachedAttendance = snap.val() || {};
     dataLoaded.attendance = true;
     renderAllPages();
-  });
+  }, (err) => loadFailed('lmis_attendance', 'attendance', err));
 
   onValue(ref(db, 'lmis_verifiers'), (snap) => {
     cachedVerifiers = snap.val() || {};
     dataLoaded.verifiers = true;
     renderAllPages();
-  });
+  }, (err) => loadFailed('lmis_verifiers', 'verifiers', err));
 
   onValue(ref(db, 'lmis_verifier_assignments'), (snap) => {
     cachedVerifierAssignments = snap.val() || {};
     dataLoaded.verifierAssignments = true;
     renderAllPages();
-  });
+  }, (err) => loadFailed('lmis_verifier_assignments', 'verifierAssignments', err));
 
   onValue(ref(db, 'lmis_smes'), (snap) => {
     cachedSmes = snap.val() || {};
     dataLoaded.smes = true;
     renderAllPages();
-  });
+  }, (err) => loadFailed('lmis_smes', 'smes', err));
 
   onValue(ref(db, 'lmis_sme_assignments'), (snap) => {
     cachedSmeAssignments = snap.val() || {};
     dataLoaded.smeAssignments = true;
     renderAllPages();
-  });
+  }, (err) => loadFailed('lmis_sme_assignments', 'smeAssignments', err));
 }
 
 // Every listener calls this so that whichever data source finishes loading
