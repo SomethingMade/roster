@@ -659,7 +659,7 @@
     background:#fff;font-size:12.5px;outline:none;
   }
   .poe-check-row select:focus{border-color:var(--violet);}
-  .poe-save-row{display:flex;justify-content:flex-end;margin-top:12px;}
+  .poe-save-row{display:flex;justify-content:flex-end;gap:8px;margin-top:12px;}
 
   /* ---------- Learner POE (inside learner detail row) ---------- */
   .learner-poe{background:var(--canvas);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 10px;}
@@ -914,6 +914,156 @@
     .message-compose textarea{min-width:100%;}
     .message-compose #send-message-btn{width:100%;justify-content:center;}
   }
+  /* ---------- Topbar search / global search ---------- */
+  .topbar-right{display:flex;align-items:center;gap:12px;}
+  #topbar-search-btn{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--shell);border:1px solid var(--line);
+    border-radius:var(--pill);padding:9px 14px;cursor:pointer;
+    color:var(--text-soft);font:inherit;font-size:13px;
+    transition:border-color .15s ease, color .15s ease;
+  }
+  #topbar-search-btn:hover{border-color:var(--violet);color:var(--violet-deep);}
+  #topbar-search-btn svg{width:15px;height:15px;}
+  #topbar-search-btn .gs-kbd{margin-left:2px;}
+  kbd{
+    font-family:var(--font-mono);font-size:10px;
+    background:var(--canvas);border:1px solid var(--line-strong);
+    border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:var(--ink-soft);
+  }
+  .gs-panel{
+    width:min(580px, 92vw);align-self:flex-start;margin-top:9vh;
+    background:var(--shell);border:1px solid var(--line);
+    border-radius:18px;overflow:hidden;
+    box-shadow:0 30px 70px rgba(38,34,27,0.25);
+    animation:overlay-pop .16s ease;
+    display:flex;flex-direction:column;
+  }
+  .gs-input-row{
+    display:flex;align-items:center;gap:11px;
+    padding:15px 18px;border-bottom:1px solid var(--line);
+  }
+  .gs-input-row svg{width:18px;height:18px;color:var(--ink-faint);flex-shrink:0;}
+  .gs-input-row input{
+    flex:1;border:none;outline:none;background:transparent;
+    font:inherit;font-size:15.5px;color:var(--ink);
+  }
+  .gs-results{max-height:52vh;overflow-y:auto;padding:8px;}
+  .gs-group{
+    font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--ink-faint);padding:10px 10px 5px;
+  }
+  .gs-item{
+    display:flex;align-items:center;gap:10px;
+    padding:9px 10px;border-radius:10px;cursor:pointer;
+    font-size:13.5px;font-weight:500;color:var(--ink);
+  }
+  .gs-item .gs-sub{margin-left:auto;font-size:11.5px;color:var(--text-soft);font-weight:500;}
+  .gs-item.selected{background:var(--violet-tint);color:var(--violet-deep);}
+  .gs-empty{padding:26px;text-align:center;color:var(--text-soft);font-size:13px;}
+  .gs-foot{
+    display:flex;gap:16px;flex-wrap:wrap;
+    border-top:1px solid var(--line);padding:9px 16px;
+    font-size:11px;color:var(--ink-faint);
+  }
+  .gs-foot span{display:inline-flex;align-items:center;gap:5px;}
+
+  /* ---------- Overview quick actions & mini lists ---------- */
+  .quick-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px;}
+  .qa-btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:10px 16px;background:var(--shell);
+    border:1px solid var(--line);border-radius:var(--pill);
+    font:inherit;font-size:13px;font-weight:600;color:var(--ink);
+    cursor:pointer;transition:border-color .15s ease, background .15s ease, color .15s ease;
+  }
+  .qa-btn:hover{border-color:var(--violet);background:var(--violet-tint);color:var(--violet-deep);}
+  .qa-btn svg{width:15px;height:15px;color:var(--violet);}
+  .mini-list{margin-bottom:0;}
+  .mini-row{
+    display:flex;align-items:center;gap:12px;
+    padding:11px 2px;border-bottom:1px solid var(--line);
+    cursor:pointer;transition:background .12s ease;
+  }
+  .mini-row:last-child{border-bottom:none;}
+  .mini-row:hover{background:var(--canvas);}
+  .mini-row .mini-main{flex:1;min-width:0;line-height:1.3;}
+  .mini-row .mini-main strong{display:block;font-size:13.5px;font-weight:600;}
+  .mini-row .mini-main span{display:block;font-size:11.5px;color:var(--text-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .mini-row .when{
+    font-family:var(--font-mono);font-size:11.5px;color:var(--text-soft);
+    white-space:nowrap;flex-shrink:0;
+  }
+
+  /* ---------- Calendar ---------- */
+  .cal-nav{display:flex;align-items:center;gap:8px;}
+  .cal-nav .btn-ghost{padding:7px 13px;}
+  .cal-label{
+    font-family:var(--font-display);font-size:16px;font-weight:700;
+    min-width:170px;text-align:center;color:var(--ink);
+  }
+  .cal-grid{
+    display:grid;grid-template-columns:repeat(7, minmax(0,1fr));
+    gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  }
+  .cal-head{
+    background:var(--canvas);padding:9px 6px;text-align:center;
+    font-size:10.5px;font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--text-soft);
+  }
+  .cal-day{
+    background:var(--shell);min-height:106px;padding:6px;
+    display:flex;flex-direction:column;gap:4px;
+    cursor:pointer;transition:background .12s ease;
+  }
+  .cal-day:hover{background:var(--canvas);}
+  .cal-day.other-month{background:var(--canvas);opacity:.5;}
+  .cal-day.today{box-shadow:inset 0 0 0 2px var(--violet);}
+  .cal-day.selected{background:var(--violet-tint);}
+  .cal-daynum{font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);}
+  .cal-day.today .cal-daynum{color:var(--violet-deep);font-weight:700;}
+  .cal-chip{
+    font-size:10.5px;font-weight:600;line-height:1.35;
+    padding:3px 7px;border-radius:7px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    cursor:pointer;
+  }
+  .cal-chip.scheduled{background:var(--violet-tint);color:var(--violet-deep);}
+  .cal-chip.completed{background:var(--teal-tint);color:var(--teal);}
+  .cal-chip.cancelled{background:var(--canvas-line);color:var(--text-soft);text-decoration:line-through;}
+  .cal-more{font-size:10.5px;font-weight:700;color:var(--violet);padding:0 4px;}
+  .cal-more:hover{text-decoration:underline;}
+  .cal-day-panel{margin-top:18px;}
+  .cal-day-panel .section-label{margin-bottom:6px;}
+
+  /* ---------- Reports ---------- */
+  .report-kpis{
+    display:grid;grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));
+    gap:12px;margin-bottom:26px;
+  }
+  .rk-card{
+    background:var(--shell);border:1px solid var(--line);
+    border-radius:16px;padding:15px 17px;
+  }
+  .rk-card .rk-v{
+    font-family:var(--font-display);font-size:23px;font-weight:700;
+    letter-spacing:-0.01em;line-height:1.1;
+  }
+  .rk-card .rk-l{font-size:11.5px;color:var(--text-soft);margin-top:4px;}
+  .report-section{margin-bottom:30px;}
+  .report-head{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:12px;margin-bottom:10px;flex-wrap:wrap;
+  }
+  .report-head .section-label{margin:0;}
+  .report-head .btn-ghost{padding:7px 13px;}
+  .mini-progress{display:flex;align-items:center;gap:8px;}
+  .mini-progress .track{
+    width:70px;height:6px;border-radius:4px;background:var(--line);overflow:hidden;
+  }
+  .mini-progress .fill{height:100%;border-radius:4px;background:var(--violet);}
+  .mini-progress .pct{font-family:var(--font-mono);font-size:11.5px;color:var(--text-soft);}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
@@ -1043,6 +1193,14 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 9v4M12 16.5h.01"/><path d="M10.3 4.1 2.9 17a2 2 0 0 0 1.7 3h14.8a2 2 0 0 0 1.7-3L13.7 4.1a2 2 0 0 0-3.4 0Z"/></svg>
       <span class="nav-label">Interventions</span>
     </div>
+    <div class="nav-item" data-page="calendar" title="Calendar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>
+      <span class="nav-label">Calendar</span>
+    </div>
+    <div class="nav-item" data-page="reports" title="Reports">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3.5h9l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M14 3.5V8h5"/><path d="M8.5 12.5h7M8.5 16h7M8.5 9.5h2"/></svg>
+      <span class="nav-label">Reports</span>
+    </div>
     <div class="nav-group" id="nav-group-academics">
       <button type="button" class="nav-group-head" aria-expanded="false" aria-controls="nav-sub-academics" title="Academics">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5 12 5l10 4.5-10 4.5L2 9.5Z"/><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5"/><path d="M22 9.5V15"/></svg>
@@ -1083,7 +1241,12 @@
         <span class="eyebrow">Welcome back</span>
         <h1 class="headline">Learner roster 🎓</h1>
       </div>
-      <div class="topbar-profile">
+      <div class="topbar-right">
+        <button id="topbar-search-btn" type="button" title="Search (Ctrl+K)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <span>Search</span><kbd class="gs-kbd">Ctrl K</kbd>
+        </button>
+        <div class="topbar-profile">
         <div class="avatar-badge" id="sidebar-avatar">A</div>
         <div class="profile-text">
           <strong id="topbar-admin-name">Admin</strong>
@@ -1092,6 +1255,7 @@
         <button id="signout-btn" title="Sign out">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>
         </button>
+      </div>
       </div>
     </div>
 
@@ -1109,6 +1273,13 @@
         <div class="metric"><div class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.5 21 20H3L12 3.5Z"/><path d="M12 9v5"/><path d="M12 17.2v.2"/></svg></div><div class="value" id="metric-at-risk">0</div><div class="label">At risk</div></div>
         <div class="metric"><div class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.3 2.3 4.8-5"/></svg></div><div class="value" id="metric-completed">0</div><div class="label">Completed this term</div></div>
       </div>
+      <div class="quick-actions">
+        <button class="qa-btn" id="qa-enroll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> Enrol learner</button>
+        <button class="qa-btn" id="qa-enquiry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16v13H8l-4 4V4Z"/><path d="M8 9h8M8 12.5h5"/></svg> Add enquiry</button>
+        <button class="qa-btn" id="qa-intervention"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 16.5h.01"/><path d="M10.3 4.1 2.9 17a2 2 0 0 0 1.7 3h14.8a2 2 0 0 0 1.7-3L13.7 4.1a2 2 0 0 0-3.4 0Z"/></svg> Log intervention</button>
+        <button class="qa-btn" id="qa-session"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> Schedule session</button>
+        <button class="qa-btn" id="qa-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg> Search anything</button>
+      </div>
       <div class="panel-grid">
         <div class="panel-card">
           <div class="section-label">Enrollment by course</div>
@@ -1117,6 +1288,16 @@
         <div class="panel-card">
           <div class="section-label">Recent activity</div>
           <div class="activity-list" id="overview-activity"></div>
+        </div>
+      </div>
+      <div class="panel-grid">
+        <div class="panel-card">
+          <div class="section-label">Upcoming sessions</div>
+          <div class="mini-list" id="overview-upcoming"></div>
+        </div>
+        <div class="panel-card">
+          <div class="section-label">Needs attention</div>
+          <div class="mini-list" id="overview-attention"></div>
         </div>
       </div>
     </section>
@@ -1514,6 +1695,92 @@
       </div>
     </section>
 
+    <!-- CALENDAR -->
+    <section class="page" id="page-calendar">
+      <div class="page-head">
+        <h1>Calendar</h1>
+        <button class="btn-add" id="calendar-add-session">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          Add session
+        </button>
+      </div>
+      <p class="sub" style="margin:-8px 0 16px;font-size:13px;color:var(--text-soft);">Every scheduled session at a glance. Click a day to see its sessions, or a session to jump to its register.</p>
+      <div class="toolbar">
+        <select id="filter-calendar-course"><option value="">All courses</option></select>
+        <div class="fill-space"></div>
+        <div class="cal-nav">
+          <button class="btn-ghost" id="cal-prev" type="button">‹ Prev</button>
+          <button class="btn-ghost" id="cal-today" type="button">Today</button>
+          <button class="btn-ghost" id="cal-next" type="button">Next ›</button>
+          <span class="cal-label" id="cal-label"></span>
+        </div>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+      <div class="cal-day-panel table-card" id="cal-day-panel" style="display:none;">
+        <div class="section-label" id="cal-day-title"></div>
+        <div class="mini-list" id="cal-day-list"></div>
+      </div>
+    </section>
+
+    <!-- REPORTS -->
+    <section class="page" id="page-reports">
+      <div class="page-head">
+        <h1>Reports</h1>
+        <button class="btn-add" id="report-export-all">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          Download workbook
+        </button>
+      </div>
+      <p class="sub" style="margin:-8px 0 16px;font-size:13px;color:var(--text-soft);">Progress, POE and attendance roll-ups for SETA reporting. Export any table as CSV, or download the full workbook.</p>
+      <div class="toolbar">
+        <select id="filter-report-course"><option value="">All courses</option></select>
+        <div class="fill-space"></div>
+      </div>
+      <div class="report-kpis" id="report-kpis"></div>
+      <div class="report-section">
+        <div class="report-head">
+          <div class="section-label">Learner progress</div>
+          <button class="btn-ghost" id="export-report-learners" type="button">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+            Export CSV
+          </button>
+        </div>
+        <div class="table-card">
+          <table class="record-table">
+            <thead>
+              <tr><th>Learner</th><th>Course</th><th>Status</th><th>Progress</th><th>POE</th><th>Attendance</th><th>Last activity</th></tr>
+            </thead>
+            <tbody id="report-learner-tbody"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="report-learner-empty" style="display:none;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H16v16H5.5A1.5 1.5 0 0 1 4 18.5v-13Z"/><path d="M16 4h2.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H16"/></svg>
+          <span id="report-learner-empty-text">No enrolments to report on yet.</span>
+        </div>
+      </div>
+      <div class="report-section">
+        <div class="report-head">
+          <div class="section-label">Course summary</div>
+          <button class="btn-ghost" id="export-report-courses" type="button">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+            Export CSV
+          </button>
+        </div>
+        <div class="table-card">
+          <table class="record-table">
+            <thead>
+              <tr><th>Course</th><th>Facilitator</th><th>Learners</th><th>Active</th><th>At risk</th><th>Completed</th><th>Avg progress</th><th>POE approval</th><th>Attendance</th></tr>
+            </thead>
+            <tbody id="report-course-tbody"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="report-course-empty" style="display:none;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H16v16H5.5A1.5 1.5 0 0 1 4 18.5v-13Z"/><path d="M16 4h2.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H16"/></svg>
+          Add a course first — its summary will appear here.
+        </div>
+      </div>
+    </section>
+
     <!-- COMMUNICATION -->
     <section class="page" id="page-communication">
       <div class="page-head"><h1>Communication</h1></div>
@@ -1555,6 +1822,23 @@
 
   </div>
  </div>
+</div>
+
+<!-- ============ GLOBAL SEARCH ============ -->
+<div class="modal-overlay" id="global-search-overlay" style="align-items:flex-start;">
+  <div class="gs-panel">
+    <div class="gs-input-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="text" id="gs-input" placeholder="Search learners, courses, people or pages…" autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="gs-results" id="gs-results"></div>
+    <div class="gs-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+      <span><kbd>Enter</kbd> open</span>
+      <span><kbd>Ctrl</kbd><kbd>K</kbd> search anytime</span>
+    </div>
+  </div>
 </div>
 
 <!-- ============ MODALS ============ -->
@@ -2269,6 +2553,8 @@ function renderAllPages(){
   renderLessonsPage();
   renderSessionsPage();
   renderAttendancePage();
+  renderCalendarPage();
+  renderReportsPage();
 }
 
 // ---------------- SKELETON LOADERS ----------------
@@ -2290,6 +2576,15 @@ function renderOverviewSkeleton(){
       <div>${skel('230px','13px')}</div>
       <div class="when">${skel('38px','12px')}</div>
     </div>`).join('');
+  ['overview-upcoming','overview-attention'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = [1,2,3].map(() => `
+      <div class="mini-row">
+        <div class="mini-main">${skel('170px','13px')}<div style="margin-top:5px;">${skel('110px','11px')}</div></div>
+        <div class="when">${skel('52px','12px')}</div>
+      </div>`).join('');
+  });
 }
 
 function renderLearnersSkeleton(){
@@ -2460,6 +2755,73 @@ function renderOverview(){
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
       Nothing recorded yet.
     </div>`;
+  }
+
+  // Upcoming sessions (next 5, soonest first)
+  const upEl = document.getElementById('overview-upcoming');
+  if (upEl){
+    const today = todayStr();
+    const upcoming = Object.entries(cachedSessions)
+      .filter(([, se]) => (se.date || '') >= today && (se.status || 'scheduled') !== 'cancelled')
+      .sort((a, b) => `${a[1].date || ''} ${a[1].startTime || ''}`.localeCompare(`${b[1].date || ''} ${b[1].startTime || ''}`))
+      .slice(0, 5);
+    upEl.innerHTML = '';
+    upcoming.forEach(([sid, se]) => {
+      const course = cachedCourses[se.courseId];
+      const row = document.createElement('div');
+      row.className = 'mini-row';
+      row.innerHTML = `
+        <div class="mini-main"><strong>${escapeHtml(se.title || 'Session')}</strong>
+        <span>${escapeHtml(course ? course.title : 'Unknown course')}${se.venue ? ' · ' + escapeHtml(se.venue) : ''}</span></div>
+        <div class="when">${escapeHtml(fmtShortDate(se.date))}${se.startTime ? ' ' + escapeHtml(se.startTime) : ''}</div>`;
+      row.addEventListener('click', () => switchToPage('calendar'));
+      upEl.appendChild(row);
+    });
+    if (upcoming.length === 0){
+      upEl.innerHTML = `<div class="empty-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>
+        Nothing on the calendar — schedule a session.</div>`;
+    }
+  }
+
+  // Needs attention: at-risk learners + open interventions
+  const attEl = document.getElementById('overview-attention');
+  if (attEl){
+    attEl.innerHTML = '';
+    const atRisk = Object.entries(cachedEnrollments)
+      .filter(([, e]) => e.status === 'at-risk')
+      .slice(0, 5);
+    atRisk.forEach(([, e]) => {
+      const learner = cachedLearners[e.learnerId];
+      const course = cachedCourses[e.courseId];
+      const row = document.createElement('div');
+      row.className = 'mini-row';
+      row.innerHTML = `
+        <div class="mini-main"><strong>${escapeHtml(learner ? learner.name : 'Unknown learner')}</strong>
+        <span>At risk${course ? ' · ' + escapeHtml(course.title) : ''}</span></div>
+        <span class="pill at-risk">At risk</span>`;
+      row.addEventListener('click', () => learner && jumpToLearner(learner.name || ''));
+      attEl.appendChild(row);
+    });
+    const openIvs = Object.entries(cachedInterventions)
+      .filter(([, iv]) => (iv.status || 'open') === 'open')
+      .slice(0, 3);
+    openIvs.forEach(([, iv]) => {
+      const learner = cachedLearners[iv.learnerId];
+      const row = document.createElement('div');
+      row.className = 'mini-row';
+      row.innerHTML = `
+        <div class="mini-main"><strong>${escapeHtml(interventionTypeLabel(iv.type))}</strong>
+        <span>${escapeHtml(learner ? learner.name : 'A learner')}${iv.note ? ' — ' + escapeHtml(iv.note) : ''}</span></div>
+        <span class="pill open">Open</span>`;
+      row.addEventListener('click', () => switchToPage('interventions'));
+      attEl.appendChild(row);
+    });
+    if (attEl.children.length === 0){
+      attEl.innerHTML = `<div class="empty-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.3 2.3 4.8-5"/></svg>
+        Nothing needs attention — everything is on track.</div>`;
+    }
   }
 }
 
@@ -2796,7 +3158,7 @@ function buildLearnerPoeHtml(e){
   const body = items.length
     ? `<div class="poe-bar"><div style="width:${pct}%"></div></div>
        <div class="poe-checklist">${rows}</div>
-       <div class="poe-save-row"><button class="detail-save" id="lpoe-save-${e.id}">Save POE</button></div>`
+       <div class="poe-save-row"><button class="btn-ghost" id="lpoe-approve-${e.id}" type="button">Approve all submitted</button><button class="detail-save" id="lpoe-save-${e.id}">Save POE</button></div>`
     : `<div class="poe-none">No evidence requirements for this course yet. Add them on the POE page.</div>`;
 
   return `
@@ -2813,6 +3175,13 @@ function buildLearnerPoeHtml(e){
 function wireLearnerPoe(e, td){
   const saveBtn = document.getElementById(`lpoe-save-${e.id}`);
   if (!saveBtn) return;
+  const approveBtn = document.getElementById(`lpoe-approve-${e.id}`);
+  if (approveBtn) approveBtn.addEventListener('click', () => {
+    td.querySelectorAll('.learner-poe select[data-item-id]').forEach(sel => {
+      if (sel.value === 'submitted') sel.value = 'approved';
+    });
+    saveBtn.click();
+  });
   saveBtn.addEventListener('click', async () => {
     saveBtn.disabled = true;
     saveBtn.innerHTML = '<span class="spinner"></span>Saving…';
@@ -4193,7 +4562,7 @@ function buildPoeDetailRow(enrollmentId, items, statusMap){
     <div class="detail-panel">
       <div class="poe-checklist">${rows}</div>
     </div>
-    <div class="poe-save-row"><button class="detail-save" id="poe-save-${enrollmentId}">Save changes</button></div>`;
+    <div class="poe-save-row"><button class="btn-ghost" id="poe-approve-${enrollmentId}" type="button">Approve all submitted</button><button class="detail-save" id="poe-save-${enrollmentId}">Save changes</button></div>`;
   tr.appendChild(td);
 
   setTimeout(() => {
@@ -4210,6 +4579,13 @@ function buildPoeDetailRow(enrollmentId, items, statusMap){
         };
       });
       await withDataOverlay('Saving…', async () => { await update(ref(db), updates); });
+    });
+    const approveBtn = document.getElementById(`poe-approve-${enrollmentId}`);
+    if (approveBtn) approveBtn.addEventListener('click', () => {
+      td.querySelectorAll('select[data-item-id]').forEach(sel => {
+        if (sel.value === 'submitted') sel.value = 'approved';
+      });
+      saveBtn.click();
     });
   }, 0);
 
@@ -5115,6 +5491,460 @@ document.getElementById('course-material-input').addEventListener('change', asyn
   progressWrap.style.display = 'none';
   progressFill.style.width = '0%';
   e.target.value = '';
+});
+
+// ---------------- PAGE SWITCH HELPER ----------------
+function switchToPage(name){
+  document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const item = document.querySelector(`.nav-item[data-page="${name}"]`);
+  if (item) item.classList.add('active');
+  const page = document.getElementById('page-' + name);
+  if (page) page.classList.add('active');
+  syncNavGroups();
+  closeDrawer();
+}
+
+function fmtShortDate(str){
+  if (!str) return '';
+  const d = new Date(str + 'T00:00:00');
+  return isNaN(d) ? str : d.toLocaleDateString('en-ZA', { day:'numeric', month:'short' });
+}
+
+// ---------------- OVERVIEW QUICK ACTIONS ----------------
+function wireQuickAction(btnId, targetId){
+  const btn = document.getElementById(btnId);
+  const target = document.getElementById(targetId);
+  if (btn && target) btn.addEventListener('click', () => target.click());
+}
+wireQuickAction('qa-enroll', 'open-enroll-modal');
+wireQuickAction('qa-enquiry', 'open-enquiry-modal');
+wireQuickAction('qa-intervention', 'open-intervention-modal');
+wireQuickAction('qa-session', 'open-session-modal');
+
+// ---------------- GLOBAL SEARCH (Ctrl+K) ----------------
+const gsOverlay = document.getElementById('global-search-overlay');
+const gsInput = document.getElementById('gs-input');
+const gsResultsEl = document.getElementById('gs-results');
+const PAGE_TITLES = {};
+document.querySelectorAll('.nav-item').forEach(i => {
+  const label = i.querySelector('.nav-label');
+  if (label) PAGE_TITLES[i.dataset.page] = label.textContent.trim();
+});
+let gsItems = [];
+let gsIndex = 0;
+
+function openGlobalSearch(){
+  if (!gsOverlay || gsOverlay.classList.contains('active')) return;
+  gsOverlay.classList.add('active');
+  gsInput.value = '';
+  renderGlobalSearch();
+  setTimeout(() => { gsInput.focus(); }, 20);
+}
+function closeGlobalSearch(){ if (gsOverlay) gsOverlay.classList.remove('active'); }
+
+function renderGlobalSearch(){
+  const q = gsInput.value.trim().toLowerCase();
+  gsItems = [];
+  const hit = (s) => (s || '').toLowerCase().includes(q);
+  const pageEntries = Object.entries(PAGE_TITLES);
+  if (!q){
+    pageEntries.slice(0, 8).forEach(([key, title]) => {
+      gsItems.push({ group:'Pages', title, sub:'Go to page', fn: () => { closeGlobalSearch(); switchToPage(key); } });
+    });
+  } else {
+    Object.entries(cachedLearners).forEach(([, l]) => {
+      if (hit(l.name) || hit(l.email) || hit(l.phone)) gsItems.push({
+        group:'Learners', title:l.name || 'Unnamed learner', sub:l.email || l.phone || '',
+        fn: () => { closeGlobalSearch(); jumpToLearner(l.name || ''); }
+      });
+    });
+    Object.entries(cachedCourses).forEach(([id, c]) => {
+      if (hit(c.title)) gsItems.push({
+        group:'Courses', title:c.title || 'Untitled course', sub:'Open course detail',
+        fn: () => { closeGlobalSearch(); switchToPage('courses'); openCourseDetail(id); }
+      });
+    });
+    Object.entries(cachedFacilitators).forEach(([, f]) => {
+      if (hit(f.name)) gsItems.push({
+        group:'People', title:f.name, sub:'Facilitator',
+        fn: () => { closeGlobalSearch(); switchToPage('facilitators'); }
+      });
+    });
+    Object.entries(cachedVerifiers).forEach(([, v]) => {
+      if (hit(v.name)) gsItems.push({
+        group:'People', title:v.name, sub:'Verifier',
+        fn: () => { closeGlobalSearch(); switchToPage('verifier-assignments'); }
+      });
+    });
+    Object.entries(cachedSmes).forEach(([, s]) => {
+      if (hit(s.name)) gsItems.push({
+        group:'People', title:s.name, sub:'Subject matter expert',
+        fn: () => { closeGlobalSearch(); switchToPage('sme-management'); }
+      });
+    });
+    pageEntries.forEach(([key, title]) => {
+      if (hit(title)) gsItems.push({ group:'Pages', title, sub:'Go to page', fn: () => { closeGlobalSearch(); switchToPage(key); } });
+    });
+    gsItems = gsItems.slice(0, 30);
+  }
+  gsIndex = 0;
+  paintGlobalSearch();
+}
+
+function paintGlobalSearch(){
+  if (!gsItems.length){
+    gsResultsEl.innerHTML = `<div class="gs-empty">No matches for “${escapeHtml(gsInput.value.trim())}”.</div>`;
+    return;
+  }
+  let html = '';
+  let lastGroup = '';
+  gsItems.forEach((it, i) => {
+    if (it.group !== lastGroup){ html += `<div class="gs-group">${it.group}</div>`; lastGroup = it.group; }
+    html += `<div class="gs-item${i === gsIndex ? ' selected' : ''}" data-i="${i}">${escapeHtml(it.title)}<span class="gs-sub">${escapeHtml(it.sub || '')}</span></div>`;
+  });
+  gsResultsEl.innerHTML = html;
+  gsResultsEl.querySelectorAll('.gs-item').forEach(el => {
+    el.addEventListener('click', () => { const it = gsItems[+el.dataset.i]; if (it) it.fn(); });
+  });
+}
+
+function highlightGlobalSearch(){
+  gsResultsEl.querySelectorAll('.gs-item').forEach(el => {
+    el.classList.toggle('selected', +el.dataset.i === gsIndex);
+  });
+  const el = gsResultsEl.querySelector('.gs-item.selected');
+  if (el) el.scrollIntoView({ block:'nearest' });
+}
+
+if (gsInput){
+  gsInput.addEventListener('input', renderGlobalSearch);
+  gsInput.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown'){ e.preventDefault(); if (gsItems.length){ gsIndex = Math.min(gsIndex + 1, gsItems.length - 1); highlightGlobalSearch(); } }
+    else if (e.key === 'ArrowUp'){ e.preventDefault(); if (gsItems.length){ gsIndex = Math.max(gsIndex - 1, 0); highlightGlobalSearch(); } }
+    else if (e.key === 'Enter'){ e.preventDefault(); const it = gsItems[gsIndex]; if (it) it.fn(); }
+  });
+}
+const topbarSearchBtn = document.getElementById('topbar-search-btn');
+if (topbarSearchBtn) topbarSearchBtn.addEventListener('click', openGlobalSearch);
+const qaSearchBtn = document.getElementById('qa-search');
+if (qaSearchBtn) qaSearchBtn.addEventListener('click', openGlobalSearch);
+
+// Keyboard shortcuts: Ctrl/Cmd+K opens search, Esc closes any overlay or modal
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && (e.key || '').toLowerCase() === 'k'){
+    e.preventDefault();
+    if (appScreen.classList.contains('active')) openGlobalSearch();
+    return;
+  }
+  if (e.key === 'Escape'){
+    if (gsOverlay && gsOverlay.classList.contains('active')){ closeGlobalSearch(); return; }
+    document.querySelectorAll('.modal-overlay.active').forEach(o => o.classList.remove('active'));
+  }
+});
+
+// ---------------- CALENDAR ----------------
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth();
+let calSelected = '';
+
+function renderCalendarPage(){
+  const grid = document.getElementById('cal-grid');
+  if (!grid) return;
+  const labelEl = document.getElementById('cal-label');
+  const filterEl = document.getElementById('filter-calendar-course');
+  const dayPanel = document.getElementById('cal-day-panel');
+  const prevVal = filterEl.value;
+  filterEl.innerHTML = '<option value="">All courses</option>' + sessionCourseOptions();
+  filterEl.value = cachedCourses[prevVal] ? prevVal : '';
+  const cFilter = filterEl.value;
+
+  labelEl.textContent = new Date(calYear, calMonth, 1).toLocaleDateString('en-ZA', { month:'long', year:'numeric' });
+
+  if (!dataLoaded.sessions || !dataLoaded.courses){
+    grid.innerHTML = Array.from({ length: 42 }, () => `<div class="cal-day"><div class="cal-daynum">${skel('18px','11px')}</div>${skel('80%','16px')}</div>`).join('');
+    if (dayPanel) dayPanel.style.display = 'none';
+    return;
+  }
+
+  const byDate = {};
+  Object.entries(cachedSessions).forEach(([id, se]) => {
+    if (!se.date) return;
+    if (cFilter && se.courseId !== cFilter) return;
+    (byDate[se.date] = byDate[se.date] || []).push({ id, ...se });
+  });
+  Object.values(byDate).forEach(list => list.sort((a, b) => (a.startTime || '').localeCompare(b.startTime || '')));
+
+  const heads = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  let html = heads.map(h => `<div class="cal-head">${h}</div>`).join('');
+  const first = new Date(calYear, calMonth, 1);
+  const startOffset = (first.getDay() + 6) % 7; // week starts on Monday
+  const gridStart = new Date(calYear, calMonth, 1 - startOffset);
+  const today = todayStr();
+
+  for (let i = 0; i < 42; i++){
+    const d = new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + i);
+    const ds = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const other = d.getMonth() !== calMonth;
+    const list = byDate[ds] || [];
+    const chips = list.slice(0, 3).map(se => {
+      const status = SESSION_STATUS[se.status] ? se.status : 'scheduled';
+      return `<div class="cal-chip ${status}" data-session="${se.id}" title="${escapeHtml(se.title || 'Session')}${se.startTime ? ' · ' + escapeHtml(se.startTime) : ''}">${escapeHtml(se.title || 'Session')}</div>`;
+    }).join('');
+    const more = list.length > 3 ? `<div class="cal-more" data-date="${ds}">+${list.length - 3} more</div>` : '';
+    html += `<div class="cal-day${other ? ' other-month' : ''}${ds === today ? ' today' : ''}${ds === calSelected ? ' selected' : ''}" data-date="${ds}"><div class="cal-daynum">${d.getDate()}</div>${chips}${more}</div>`;
+  }
+  grid.innerHTML = html;
+
+  grid.querySelectorAll('.cal-day').forEach(cell => {
+    cell.addEventListener('click', () => {
+      calSelected = (calSelected === cell.dataset.date) ? '' : cell.dataset.date;
+      renderCalendarPage();
+    });
+  });
+  grid.querySelectorAll('.cal-more').forEach(el => {
+    el.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      calSelected = el.dataset.date;
+      renderCalendarPage();
+    });
+  });
+  grid.querySelectorAll('.cal-chip').forEach(chip => {
+    chip.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      if (cachedSessions[chip.dataset.session]) jumpToAttendance(chip.dataset.session);
+    });
+  });
+
+  const listEl = document.getElementById('cal-day-list');
+  const titleEl = document.getElementById('cal-day-title');
+  if (!dayPanel || !listEl || !titleEl) return;
+  if (!calSelected){ dayPanel.style.display = 'none'; return; }
+  dayPanel.style.display = 'block';
+  titleEl.textContent = 'Sessions on ' + fmtSessionDate(calSelected);
+  const dayList = byDate[calSelected] || [];
+  listEl.innerHTML = '';
+  if (!dayList.length){
+    listEl.innerHTML = `<div class="empty-state" style="border:none;padding:18px 8px;">No sessions on this day.</div>`;
+    return;
+  }
+  dayList.forEach(se => {
+    const course = cachedCourses[se.courseId];
+    const fac = cachedFacilitators[se.facilitatorId];
+    const status = SESSION_STATUS[se.status] ? se.status : 'scheduled';
+    const time = se.startTime ? (se.endTime ? `${se.startTime} – ${se.endTime}` : se.startTime) : 'Time TBC';
+    const row = document.createElement('div');
+    row.className = 'mini-row';
+    row.innerHTML = `
+      <div class="mini-main"><strong>${escapeHtml(se.title || 'Session')}</strong>
+      <span>${escapeHtml(course ? course.title : 'Unknown course')}${fac ? ' · ' + escapeHtml(fac.name) : ''}${se.venue ? ' · ' + escapeHtml(se.venue) : ''}</span></div>
+      <div class="when">${escapeHtml(time)}</div>
+      <span class="pill ${SESSION_PILL[status]}">${SESSION_STATUS[status]}</span>`;
+    row.addEventListener('click', () => jumpToAttendance(se.id));
+    listEl.appendChild(row);
+  });
+}
+
+(function wireCalendar(){
+  const prev = document.getElementById('cal-prev');
+  if (!prev) return;
+  prev.addEventListener('click', () => { calMonth--; if (calMonth < 0){ calMonth = 11; calYear--; } renderCalendarPage(); });
+  document.getElementById('cal-next').addEventListener('click', () => { calMonth++; if (calMonth > 11){ calMonth = 0; calYear++; } renderCalendarPage(); });
+  document.getElementById('cal-today').addEventListener('click', () => {
+    const n = new Date();
+    calYear = n.getFullYear();
+    calMonth = n.getMonth();
+    calSelected = todayStr();
+    renderCalendarPage();
+  });
+  document.getElementById('filter-calendar-course').addEventListener('change', renderCalendarPage);
+  const addBtn = document.getElementById('calendar-add-session');
+  if (addBtn) addBtn.addEventListener('click', () => {
+    const btn = document.getElementById('open-session-modal');
+    if (btn) btn.click();
+  });
+})();
+
+// ---------------- REPORTS ----------------
+let reportLearnerExport = [];
+let reportCourseExport = [];
+
+function reportPoeForEnrollment(enrollmentId, courseId){
+  const items = poeItemsForCourse(courseId);
+  const statusMap = cachedPoeStatus[enrollmentId] || {};
+  const approved = items.filter(([itemId]) => (statusMap[itemId] || {}).status === 'approved').length;
+  return { total: items.length, approved };
+}
+
+function attRatePill(pct){
+  const cls = pct >= 80 ? 'active' : pct >= 60 ? 'suspended' : 'at-risk';
+  return `<span class="pill ${cls}">${pct}%</span>`;
+}
+
+function renderReportsPage(){
+  const learnerTbody = document.getElementById('report-learner-tbody');
+  const courseTbody = document.getElementById('report-course-tbody');
+  if (!learnerTbody || !courseTbody) return;
+
+  const filterEl = document.getElementById('filter-report-course');
+  const prevVal = filterEl.value;
+  filterEl.innerHTML = '<option value="">All courses</option>' + sessionCourseOptions();
+  filterEl.value = cachedCourses[prevVal] ? prevVal : '';
+  const cFilter = filterEl.value;
+
+  const learnerEmpty = document.getElementById('report-learner-empty');
+  const courseEmpty = document.getElementById('report-course-empty');
+  const kpisEl = document.getElementById('report-kpis');
+
+  if (!allDataLoaded() || !dataLoaded.sessions || !dataLoaded.attendance){
+    learnerTbody.innerHTML = [1,2,3].map(() => `<tr><td>${skel('120px','14px')}</td><td>${skel('100px','14px')}</td><td>${skel('58px','20px')}</td><td>${skel('80px','8px')}</td><td>${skel('48px','14px')}</td><td>${skel('48px','14px')}</td><td>${skel('52px','12px')}</td></tr>`).join('');
+    courseTbody.innerHTML = [1,2].map(() => `<tr>${'<td>' + skel('54px','14px') + '</td>'.repeat(9)}</tr>`).join('');
+    if (kpisEl) kpisEl.innerHTML = [1,2,3,4].map(() => `<div class="rk-card">${skel('52px','23px')}<div style="margin-top:6px;">${skel('84px','11px')}</div></div>`).join('');
+    return;
+  }
+
+  // ----- learner progress rows -----
+  let enrRows = Object.entries(cachedEnrollments).map(([id, e]) => ({ id, ...e }));
+  if (cFilter) enrRows = enrRows.filter(e => e.courseId === cFilter);
+  enrRows.sort((a, b) => {
+    const an = (cachedLearners[a.learnerId] || {}).name || '';
+    const bn = (cachedLearners[b.learnerId] || {}).name || '';
+    return an.toLowerCase().localeCompare(bn.toLowerCase());
+  });
+
+  reportLearnerExport = [['Learner','Email','Course','Status','Progress %','POE approved','POE total','POE %','Attendance %','Last activity']];
+  learnerTbody.innerHTML = '';
+  enrRows.forEach(e => {
+    const learner = cachedLearners[e.learnerId] || { name:'Unknown learner' };
+    const course = cachedCourses[e.courseId] || { title:'Unknown course' };
+    const poe = reportPoeForEnrollment(e.id, e.courseId);
+    const att = attOverall(e.learnerId, e.courseId);
+    const pct = e.progressPct || 0;
+    const poePct = poe.total ? Math.round(poe.approved / poe.total * 100) : null;
+    reportLearnerExport.push([
+      learner.name || '', learner.email || '', course.title || '', statusLabel(e.status),
+      pct, poe.approved, poe.total, poePct === null ? '' : poePct,
+      att.pct === null ? '' : att.pct,
+      e.lastActivityAt ? timeAgo(e.lastActivityAt) : ''
+    ]);
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><div class="cell-name">${escapeHtml(learner.name || 'Unknown learner')}</div><div class="cell-sub">${escapeHtml(learner.email || '')}</div></td>
+      <td>${escapeHtml(course.title || 'Unknown course')}</td>
+      <td><span class="pill ${e.status}">${escapeHtml(statusLabel(e.status))}</span></td>
+      <td><div class="mini-progress"><div class="track"><div class="fill" style="width:${pct}%"></div></div><span class="pct">${pct}%</span></div></td>
+      <td>${poe.total ? `<span class="pill ${poe.approved === poe.total ? 'approved' : 'submitted'}">${poe.approved}/${poe.total}</span>` : '<span class="cell-sub">—</span>'}</td>
+      <td>${att.pct === null ? '<span class="cell-sub">—</span>' : attRatePill(att.pct)}</td>
+      <td><span class="cell-sub">${e.lastActivityAt ? escapeHtml(timeAgo(e.lastActivityAt)) : '—'}</span></td>`;
+    learnerTbody.appendChild(tr);
+  });
+  if (learnerEmpty){
+    learnerEmpty.style.display = enrRows.length ? 'none' : 'block';
+    const emptyText = document.getElementById('report-learner-empty-text');
+    if (emptyText) emptyText.textContent = cFilter ? 'No enrolments in this course yet.' : 'No enrolments to report on yet.';
+  }
+
+  // ----- course summary rows -----
+  reportCourseExport = [['Course','Facilitator','Learners','Active','At risk','Completed','Avg progress %','POE approval %','Attendance %']];
+  courseTbody.innerHTML = '';
+  let courseRows = Object.entries(cachedCourses);
+  if (cFilter) courseRows = courseRows.filter(([cid]) => cid === cFilter);
+  courseRows.forEach(([cid, c]) => {
+    const fac = cachedFacilitators[c.facilitatorId] || { name:'Unassigned' };
+    const enrEntries = Object.entries(cachedEnrollments).filter(([, e]) => e.courseId === cid);
+    const active = enrEntries.filter(([, e]) => e.status === 'active').length;
+    const atRisk = enrEntries.filter(([, e]) => e.status === 'at-risk').length;
+    const completed = enrEntries.filter(([, e]) => e.status === 'completed').length;
+    const avgProgress = enrEntries.length ? Math.round(enrEntries.reduce((s, [, e]) => s + (e.progressPct || 0), 0) / enrEntries.length) : 0;
+    let poeTotal = 0, poeApproved = 0, attSum = 0, attCount = 0;
+    enrEntries.forEach(([eid, e]) => {
+      const p = reportPoeForEnrollment(eid, cid);
+      poeTotal += p.total; poeApproved += p.approved;
+      const att = attOverall(e.learnerId, cid);
+      if (att.pct !== null){ attSum += att.pct; attCount++; }
+    });
+    const poePct = poeTotal ? Math.round(poeApproved / poeTotal * 100) : null;
+    const attPct = attCount ? Math.round(attSum / attCount) : null;
+    reportCourseExport.push([
+      c.title || 'Untitled course', fac.name || 'Unassigned', enrEntries.length, active, atRisk, completed,
+      avgProgress, poePct === null ? '' : poePct, attPct === null ? '' : attPct
+    ]);
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><div class="cell-name">${escapeHtml(c.title || 'Untitled course')}</div></td>
+      <td>${escapeHtml(fac.name || 'Unassigned')}</td>
+      <td>${enrEntries.length}</td>
+      <td>${active}</td>
+      <td>${atRisk}</td>
+      <td>${completed}</td>
+      <td><div class="mini-progress"><div class="track"><div class="fill" style="width:${avgProgress}%"></div></div><span class="pct">${avgProgress}%</span></div></td>
+      <td>${poePct === null ? '<span class="cell-sub">—</span>' : `<span class="pill ${poePct >= 80 ? 'approved' : 'submitted'}">${poePct}%</span>`}</td>
+      <td>${attPct === null ? '<span class="cell-sub">—</span>' : attRatePill(attPct)}</td>`;
+    courseTbody.appendChild(tr);
+  });
+  if (courseEmpty) courseEmpty.style.display = courseRows.length ? 'none' : 'block';
+
+  // ----- KPI strip -----
+  if (kpisEl){
+    const enrCount = enrRows.length;
+    const activeCount = enrRows.filter(e => e.status === 'active').length;
+    const avgProg = enrCount ? Math.round(enrRows.reduce((s, e) => s + (e.progressPct || 0), 0) / enrCount) : 0;
+    let attSum = 0, attCount = 0, poeTotal = 0, poeApproved = 0;
+    enrRows.forEach(e => {
+      const att = attOverall(e.learnerId, e.courseId);
+      if (att.pct !== null){ attSum += att.pct; attCount++; }
+      const p = reportPoeForEnrollment(e.id, e.courseId);
+      poeTotal += p.total; poeApproved += p.approved;
+    });
+    const avgAtt = attCount ? Math.round(attSum / attCount) : null;
+    const poePct = poeTotal ? Math.round(poeApproved / poeTotal * 100) : null;
+    const now = new Date();
+    const monthPrefix = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    const sessionsThisMonth = Object.values(cachedSessions).filter(se => (se.date || '').startsWith(monthPrefix) && se.status !== 'cancelled').length;
+    kpisEl.innerHTML = [
+      [enrCount, 'Enrolments'],
+      [activeCount, 'Active learners'],
+      [avgProg + '%', 'Average progress'],
+      [avgAtt === null ? '—' : avgAtt + '%', 'Average attendance'],
+      [poePct === null ? '—' : poePct + '%', 'POE items approved'],
+      [sessionsThisMonth, 'Sessions this month']
+    ].map(([v, l]) => `<div class="rk-card"><div class="rk-v">${v}</div><div class="rk-l">${l}</div></div>`).join('');
+  }
+}
+
+document.getElementById('filter-report-course').addEventListener('change', renderReportsPage);
+
+function csvEscapeCell(v){
+  const s = String(v === undefined || v === null ? '' : v);
+  return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function downloadCsv(filename, aoa){
+  const csv = aoa.map(row => row.map(csvEscapeCell).join(',')).join('\r\n');
+  const blob = new Blob(['\ufeff' + csv], { type:'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+document.getElementById('export-report-learners').addEventListener('click', () => {
+  if (reportLearnerExport.length <= 1){ alert('Nothing to export yet.'); return; }
+  downloadCsv('learner-progress-report.csv', reportLearnerExport);
+});
+document.getElementById('export-report-courses').addEventListener('click', () => {
+  if (reportCourseExport.length <= 1){ alert('Nothing to export yet.'); return; }
+  downloadCsv('course-summary-report.csv', reportCourseExport);
+});
+document.getElementById('report-export-all').addEventListener('click', () => {
+  if (!window.XLSX){ alert('The spreadsheet library is still loading. Try again in a moment.'); return; }
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(reportLearnerExport.length > 1 ? reportLearnerExport : [['No data']]), 'Learner progress');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(reportCourseExport.length > 1 ? reportCourseExport : [['No data']]), 'Course summary');
+  XLSX.writeFile(wb, `roster-report-${todayStr()}.xlsx`);
 });
 
 // ---------------- helpers ----------------
