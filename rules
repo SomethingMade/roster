@@ -1,4 +1,0 @@
-"$node": {
-  ".read": "$node.beginsWith('lmis_') && auth != null",
-  ".write": "$node.beginsWith('lmis_') && auth != null"
-},
