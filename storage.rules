@@ -1,38 +1,33 @@
-// Firebase Storage rules for Roster (newstart-64c43).
-//
-// The app only ever uses two prefixes, both written/read/deleted by
-// signed-in staff from the Roster dashboard:
-//   course_materials/{courseId}/{materialId}_{fileName}
-//     Course documents uploaded from the course detail view.
-//   learning_materials/{materialId}_{fileName}
-//     Learning materials (videos, documents, images) uploaded from
-//     the Materials page.
-//
-// Everything else is denied by default. Files are served through the
-// tokenised URLs stored in lmis_course_materials / lmis_learning_materials
-// (see index.html), so reads are gated on sign-in, like the lmis_* data
-// in the Realtime Database `rules` file.
-//
-// Deploy with:  firebase deploy --only storage
-// (or paste this file's contents into the Firebase console:
-//  Storage > Rules). There is no firebase.json in this repo yet, so the
-//  file lives at the project root as `storage.rules`.
-
 rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
 
-    function isSignedIn() {
-      return request.auth != null;
+    // ---------- helpers ----------
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    function isImage() { return request.resource.contentType.matches('image/.*'); }
+    function isVideo() { return request.resource.contentType.matches('video/.*'); }
+    function maxMB(n) { return request.resource.size < n * 1024 * 1024; }
+    // DM thread ids are the two uids sorted and joined with "_"
+    function inThread(threadId) {
+      return signedIn() && request.auth.uid in threadId.split('_');
+    }
+
+    // Silo staff with permission to manage hosted sites
+    function canHosting() {
+      return signedIn()
+        && firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid))
+        && firestore.get(/databases/(default)/documents/admins/$(request.auth.uid))
+             .data.get('role', 'owner') in ['owner', 'admin', 'hosting'];
     }
 
     // Videos, images, PDFs, Word/Excel/PowerPoint and plain text / CSV —
-    // the file kinds the upload forms accept. An empty content type is
-    // allowed too: some browsers send none for legacy .doc/.xls files,
+    // the file kinds the Roster upload forms accept. An empty content type
+    // is allowed too: some browsers send none for legacy .doc/.xls files,
     // and the dashboard stores `file.type || ''`.
-    function isAllowedFileType(contentType) {
-      return contentType == ''
-        || contentType.matches(
+    function isRosterFileType() {
+      return request.resource.contentType == ''
+        || request.resource.contentType.matches(
           '^(image|video)/.*$'
           + '|application/pdf$'
           + '|application/msword$'
@@ -45,25 +40,155 @@ service firebase.storage {
         );
     }
 
-    // Course documents (mostly PDFs / Office files).
+    // ---------- Silo hosted sites ----------
+    // Only owners, admins and the Hosting role can touch site files.
+    // The siloSites Cloud Function serves them with admin access, so there is no public read.
+    match /sites/{siteId}/{allPaths=**} {
+      allow read: if canHosting();   // console lists files when cleaning up old versions
+      allow create, update: if canHosting() && request.resource.size < 100 * 1024 * 1024;
+      allow delete: if canHosting();
+    }
+
+    // ---------- feed posts (images, videos, video thumbnails) ----------
+    match /posts/{uid}/{file} {
+      allow read: if signedIn();
+      allow write: if isOwner(uid) && (
+        (isImage() && maxMB(10)) ||
+        (isVideo() && maxMB(100))   // 50MB non-verified limit is enforced client-side
+      );
+      allow delete: if isOwner(uid);
+    }
+
+    // ---------- Haba Code IDE assets ----------
+    match /ide_assets/{uid}/{pid}/{file} {
+      allow read: if isOwner(uid);
+      allow write: if isOwner(uid)
+                   && request.resource.size < 5 * 1024 * 1024
+                   && request.resource.contentType.matches('image/.*');
+      allow delete: if isOwner(uid);
+    }
+
+    // ---------- stories ----------
+    match /stories/{uid}/{file} {
+      allow read: if signedIn();
+      allow write: if isOwner(uid) && ((isImage() && maxMB(10)) || (isVideo() && maxMB(100)));
+      allow delete: if isOwner(uid);
+    }
+
+    // ---------- profile photos + cover photos ----------
+    match /profile_photos/{uid}/{file} {
+      allow read: if signedIn();
+      allow write: if isOwner(uid) && isImage() && maxMB(10);
+      allow delete: if isOwner(uid);
+    }
+
+    // ---------- chat wallpapers ----------
+    match /chat_wallpapers/{uid}/{file} {
+      allow read: if isOwner(uid);
+      allow write: if isOwner(uid) && isImage() && maxMB(10);
+      allow delete: if isOwner(uid);
+    }
+
+    // ---------- sticker packs ----------
+    match /user_stickers/{uid}/{file} {
+      allow read: if signedIn();
+      allow write: if isOwner(uid) && isImage() && maxMB(5);
+      allow delete: if isOwner(uid);
+    }
+
+    // ---------- DM media + voice notes (E2EE blobs: no contentType check) ----------
+    match /dm_media/{threadId}/{file} {
+      allow read: if inThread(threadId);
+      allow write: if inThread(threadId) && maxMB(50);
+      allow delete: if inThread(threadId);
+    }
+
+    // ---------- DM documents (E2EE blobs) ----------
+    match /documents/{threadId}/{file} {
+      allow read: if inThread(threadId);
+      allow write: if inThread(threadId) && maxMB(50);
+      allow delete: if inThread(threadId);
+    }
+
+    // ---------- communities / groups (media + group photos) ----------
+    // Membership lives in Realtime Database, which Storage rules can't read,
+    // so this is auth-only. Download URLs are unguessable tokens.
+    match /communities/{groupId}/{file} {
+      allow read: if signedIn();
+      allow write: if signedIn() && maxMB(50);
+      allow delete: if signedIn();
+    }
+
+    // ---------- job CVs ----------
+    match /job_cvs/{jobId}/{uid}/{file} {
+      allow read: if isOwner(uid);
+      allow write: if isOwner(uid) && maxMB(10) && (
+        request.resource.contentType == 'application/pdf' ||
+        request.resource.contentType.matches('application/.*(word|document).*') ||
+        request.resource.contentType.matches('image/.*')
+      );
+      allow delete: if isOwner(uid);
+    }
+
+    // ---------- page media ----------
+    match /page_media/{uid}/{file} {
+      allow read: if signedIn();
+      allow write: if isOwner(uid) && ((isImage() && maxMB(10)) || (isVideo() && maxMB(100)));
+      allow delete: if isOwner(uid);
+    }
+
+    // ---------- channels ----------
+    match /channel_photos/{cid}/{file} {
+      allow read: if signedIn();
+      allow write: if signedIn()
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+    match /channel_media/{cid}/{file} {
+      allow read: if signedIn();
+      allow write: if signedIn()
+        && request.resource.size < 10 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    // ---------- Vuzora videos, thumbnails, channel images ----------
+    match /vuzora/{kind}/{uid}/{file} {
+      allow read: if true;
+      allow create, update: if isOwner(uid) && request.resource.size < 600 * 1024 * 1024;
+      allow delete: if isOwner(uid);
+    }
+
+    // ---------- shops ----------
+    match /shop_covers/{shopId}/{file} {
+      allow read: if signedIn();
+      allow write: if signedIn() && isImage() && maxMB(10);
+      allow delete: if signedIn();
+    }
+    match /shop_items/{shopId}/{itemId}/{file} {
+      allow read: if signedIn();
+      allow write: if signedIn() && isImage() && maxMB(10);
+      allow delete: if signedIn();
+    }
+
+    // ---------- Roster (this repo) ----------
+    // course_materials/{courseId}/{materialId}_{fileName} — course documents
+    // uploaded from the course detail view.
+    // learning_materials/{materialId}_{fileName} — learning materials
+    // (videos, documents, images) uploaded from the Materials page.
+    // Both are written/read/deleted by signed-in staff only, like the
+    // lmis_* data in the Realtime Database `rules` file.
     match /course_materials/{courseId}/{file} {
-      allow read: if isSignedIn();
-      allow write: if isSignedIn()
-        && request.resource.size <= 50 * 1024 * 1024
-        && isAllowedFileType(request.resource.contentType);
-      allow delete: if isSignedIn();
+      allow read: if signedIn();
+      allow write: if signedIn() && maxMB(50) && isRosterFileType();
+      allow delete: if signedIn();
     }
-
-    // Learning materials — includes videos, so the cap is much higher.
     match /learning_materials/{file} {
-      allow read: if isSignedIn();
-      allow write: if isSignedIn()
-        && request.resource.size <= 500 * 1024 * 1024
-        && isAllowedFileType(request.resource.contentType);
-      allow delete: if isSignedIn();
+      allow read: if signedIn();
+      allow write: if signedIn() && maxMB(500) && isRosterFileType();
+      allow delete: if signedIn();
     }
 
-    // Everything else in the bucket: no access.
+    // ---------- everything else: denied ----------
     match /{allPaths=**} {
       allow read, write: if false;
     }
