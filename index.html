@@ -1095,91 +1095,7 @@
   .signoff-fields input[type="date"]{min-width:130px;}
   .signoff-fields input:focus{outline:none;border-color:var(--violet);}
 
-  /* ---------- Learner portal ---------- */
-  #portal-screen{
-    display:none;position:fixed;inset:0;z-index:150;
-    background:var(--canvas);overflow-y:auto;
-  }
-  #portal-screen.active{display:block;}
-  #portal-screen::before{
-    content:"";position:fixed;inset:0;z-index:-1;
-    background:
-      radial-gradient(circle at 12% 6%, rgba(201,100,66,0.16), transparent 42%),
-      radial-gradient(circle at 88% 0%, rgba(95,125,90,0.12), transparent 46%);
-    pointer-events:none;
-  }
-  .portal-topbar{
-    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
-    padding:18px max(24px, calc((100vw - 1080px) / 2));
-    background:var(--shell);border-bottom:1px solid var(--line);
-    position:sticky;top:0;z-index:5;
-  }
-  .portal-brand{display:flex;align-items:center;gap:11px;font-family:var(--font-display);font-weight:700;font-size:16px;}
-  .portal-brand .mark{
-    width:34px;height:34px;border-radius:11px;
-    background:linear-gradient(135deg, var(--violet), var(--page-2));
-    display:flex;align-items:center;justify-content:center;
-  }
-  .portal-brand .mark svg{width:18px;height:18px;}
-  .portal-actions{display:flex;gap:9px;flex-wrap:wrap;}
-  .portal-banner{
-    background:var(--amber-tint);color:var(--amber);
-    font-size:12.5px;font-weight:600;text-align:center;padding:9px 16px;
-    border-bottom:1px solid var(--line);
-  }
-  .portal-body{
-    max-width:1080px;margin:0 auto;padding:30px 24px 60px;
-    display:flex;flex-direction:column;gap:22px;
-  }
-  .portal-welcome .eyebrow{
-    display:block;font-size:13px;color:var(--text-soft);margin-bottom:4px;
-  }
-  .portal-welcome .headline{
-    font-family:var(--font-display);font-size:25px;font-weight:700;
-    letter-spacing:-0.01em;margin:0;
-  }
-  .portal-welcome .cell-sub{margin:6px 0 0;}
-  .portal-enroll-card{
-    background:var(--shell);border:1px solid var(--line);border-radius:18px;
-    padding:22px 24px;
-  }
-  .portal-enroll-head{
-    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-    margin-bottom:16px;
-  }
-  .portal-enroll-head h2{
-    font-family:var(--font-display);font-size:17px;font-weight:700;margin:0;
-  }
-  .portal-stats{
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
-    gap:12px;margin-bottom:18px;
-  }
-  .portal-stat{
-    background:var(--canvas);border:1px solid var(--line);border-radius:13px;
-    padding:12px 14px;
-  }
-  .portal-stat .v{font-family:var(--font-display);font-size:20px;font-weight:700;}
-  .portal-stat .l{font-size:11px;color:var(--text-soft);margin-top:2px;}
-  .portal-cols{
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;
-    align-items:start;
-  }
-  .portal-poe-row{
-    display:flex;align-items:center;justify-content:space-between;gap:12px;
-    padding:11px 2px;border-bottom:1px solid var(--line);
-  }
-  .portal-poe-row:last-child{border-bottom:none;}
-  .portal-poe-row .item-label{font-size:13px;font-weight:500;}
-  .portal-poe-row .so{
-    font-size:11px;color:var(--text-soft);margin-top:2px;
-    display:flex;align-items:center;gap:5px;
-  }
-  .message-bubble.mine{
-    background:var(--violet-tint);border-color:transparent;margin-left:auto;
-    border-bottom-right-radius:4px;border-bottom-left-radius:16px;
-  }
-  #portal-messages{display:flex;flex-direction:column;}
-  .portal-empty{padding:18px 8px;}
+
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
@@ -1219,7 +1135,7 @@
       <div class="glyph"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h9" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/></svg></div>
       <span>Roster</span>
     </div>
-    <h1 id="login-heading">Admin sign in</h1>
+    <h1 id="login-heading">Sign in to Roster</h1>
     <p class="sub" id="login-sub">Track learners, courses and facilitators in one place.</p>
     <form id="login-form">
       <div class="field" id="name-field" style="display:none;">
@@ -1239,7 +1155,7 @@
     </form>
     <div class="login-toggle">
       <span id="toggle-text">First time here?</span>
-      <button type="button" id="toggle-mode">Create an admin account</button>
+      <button type="button" id="toggle-mode">Create an account</button>
     </div>
   </div>
 </div>
@@ -1369,7 +1285,7 @@
         <div class="topbar-profile">
         <div class="avatar-badge" id="sidebar-avatar">A</div>
         <div class="profile-text">
-          <strong id="topbar-admin-name">Admin</strong>
+          <strong id="topbar-admin-name">User</strong>
           <span id="topbar-admin-email"></span>
         </div>
         <button id="signout-btn" title="Sign out">
@@ -1992,56 +1908,6 @@
  </div>
 </div>
 
-<!-- ============ LEARNER PORTAL ============ -->
-<div id="portal-screen">
-  <div class="portal-topbar">
-    <div class="portal-brand">
-      <div class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h9" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/></svg></div>
-      <span>Roster · Learner portal</span>
-    </div>
-    <div class="portal-actions">
-      <button class="btn-ghost" id="portal-dashboard-btn" style="display:none;">Switch to dashboard</button>
-      <button class="btn-ghost" id="portal-exit-btn" style="display:none;">Exit preview</button>
-      <button class="btn-ghost" id="portal-signout-btn">Sign out</button>
-    </div>
-  </div>
-  <div class="portal-banner" id="portal-banner" style="display:none;">
-    Previewing the learner portal — this is exactly what the learner sees when they sign in.
-  </div>
-  <div class="portal-body">
-    <div class="portal-welcome">
-      <span class="eyebrow">Learner portal</span>
-      <h1 class="headline" id="portal-headline">Welcome back</h1>
-      <p class="cell-sub" id="portal-sub"></p>
-    </div>
-    <div id="portal-enrollments"></div>
-    <div class="portal-cols">
-      <div class="panel-card">
-        <div class="section-label">Upcoming sessions</div>
-        <div class="mini-list" id="portal-sessions"></div>
-      </div>
-      <div class="panel-card">
-        <div class="section-label">My attendance</div>
-        <div class="mini-list" id="portal-attendance"></div>
-      </div>
-    </div>
-    <div class="portal-cols">
-      <div class="panel-card">
-        <div class="section-label">Announcements</div>
-        <div class="mini-list" id="portal-announcements"></div>
-      </div>
-      <div class="panel-card">
-        <div class="section-label">Messages</div>
-        <div class="message-thread" id="portal-messages"></div>
-        <div class="message-compose" id="portal-compose" style="display:flex;">
-          <textarea id="portal-message-text" rows="2" placeholder="Write a message to your facilitator…"></textarea>
-          <button class="btn-add" id="portal-send-btn">Send</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
 <!-- ============ GLOBAL SEARCH ============ -->
 <div class="modal-overlay" id="global-search-overlay" style="align-items:flex-start;">
   <div class="gs-panel">
@@ -2383,7 +2249,6 @@ const db = getDatabase(app);
 const storage = getStorage(app);
 
 // ---- node layout ----
-// lmis_admins/{uid}          -> { name, email }
 // lmis_facilitators/{id}     -> { name, email, phone, createdAt }
 // lmis_courses/{id}          -> { title, facilitatorId, startDate, endDate, createdAt }
 // lmis_learners/{id}         -> { name, email, phone, createdAt }
@@ -2405,6 +2270,7 @@ const storage = getStorage(app);
 // lmis_verifier_assignments/{courseId} -> { verifierId, assignedAt }
 // lmis_smes/{id}              -> { name, email, phone, createdAt }
 // lmis_sme_assignments/{courseId} -> { smeId, assignedAt }
+// lmis_alerts/{key}          -> { type, severity, message, status, createdAt, resolvedAt, resolvedBy }
 // Storage layout: course_materials/{courseId}/{materialId}_{filename}
 
 let cachedSmes = {};
@@ -2428,14 +2294,13 @@ let cachedApplications = {};
 let cachedAnnouncements = {};
 let cachedMessages = {};
 let cachedAlerts = {};
-let cachedAdmins = {};
 let expandedEnrollmentId = null;
 const selectedEnrollmentIds = new Set();
 let expandedPoeEnrollmentId = null;
 let expandedEnquiryId = null;
 let poeCourseFilterInitialized = false;
 
-const dataLoaded = { attendance:false, lessons:false, sessions:false, topics:false, modules:false, facilitators:false, courses:false, learners:false, enrollments:false, poeItems:false, poeStatus:false, enquiries:false, applications:false, announcements:false, messages:false, interventions:false, verifiers:false, verifierAssignments:false, smes:false, smeAssignments:false, alerts:false, admins:false };
+const dataLoaded = { attendance:false, lessons:false, sessions:false, topics:false, modules:false, facilitators:false, courses:false, learners:false, enrollments:false, poeItems:false, poeStatus:false, enquiries:false, applications:false, announcements:false, messages:false, interventions:false, verifiers:false, verifierAssignments:false, smes:false, smeAssignments:false, alerts:false };
 function allDataLoaded(){
   return dataLoaded.facilitators && dataLoaded.courses && dataLoaded.learners && dataLoaded.enrollments &&
     dataLoaded.poeItems && dataLoaded.poeStatus && dataLoaded.enquiries && dataLoaded.applications && dataLoaded.announcements && dataLoaded.messages && dataLoaded.interventions &&
@@ -2479,14 +2344,14 @@ let mode = 'signin'; // or 'signup'
 function renderLoginMode(){
   if (mode === 'signin'){
     nameField.style.display = 'none';
-    loginHeading.textContent = 'Admin sign in';
+    loginHeading.textContent = 'Sign in to Roster';
     loginSub.textContent = 'Track learners, courses and facilitators in one place.';
     loginSubmit.textContent = 'Sign in';
     toggleText.textContent = 'First time here?';
-    toggleModeBtn.textContent = 'Create an admin account';
+    toggleModeBtn.textContent = 'Create an account';
   } else {
     nameField.style.display = 'block';
-    loginHeading.textContent = 'Create your admin account';
+    loginHeading.textContent = 'Create your account';
     loginSub.textContent = 'This sets you up to manage the roster for your organisation.';
     loginSubmit.textContent = 'Create account';
     toggleText.textContent = 'Already have an account?';
@@ -2511,10 +2376,9 @@ loginForm.addEventListener('submit', async (e) => {
     if (mode === 'signin'){
       await signInWithEmailAndPassword(auth, email, password);
     } else {
-      const name = document.getElementById('login-name').value.trim() || 'Admin';
+      const name = document.getElementById('login-name').value.trim() || 'User';
       const cred = await createUserWithEmailAndPassword(auth, email, password);
       await updateProfile(cred.user, { displayName: name });
-      await set(ref(db, `lmis_admins/${cred.user.uid}`), { name, email, createdAt: serverTimestamp() });
     }
   } catch (err){
     loginError.textContent = friendlyAuthError(err.code);
@@ -2543,20 +2407,15 @@ onAuthStateChanged(auth, (user) => {
   if (boot) boot.remove();
   if (user){
     currentAuthUser = user;
-    portalModeChecked = false;
     loginScreen.style.display = 'none';
     appScreen.classList.add('active');
-    const displayName = user.displayName || 'Admin';
+    const displayName = user.displayName || 'User';
     document.getElementById('topbar-admin-name').textContent = displayName;
     document.getElementById('topbar-admin-email').textContent = user.email || '';
     document.getElementById('sidebar-avatar').textContent = displayName.trim().charAt(0).toUpperCase() || 'A';
     startDataListeners();
   } else {
     currentAuthUser = null;
-    portalLearnerId = null;
-    portalPreview = false;
-    portalModeChecked = false;
-    document.getElementById('portal-screen').classList.remove('active');
     appScreen.classList.remove('active');
     loginScreen.style.display = 'flex';
   }
@@ -2776,12 +2635,6 @@ function startDataListeners(){
     dataLoaded.alerts = true;
     renderAllPages();
   }, (err) => loadFailed('lmis_alerts', 'alerts', err));
-
-  onValue(ref(db, 'lmis_admins'), (snap) => {
-    cachedAdmins = snap.val() || {};
-    dataLoaded.admins = true;
-    renderAllPages();
-  }, (err) => loadFailed('lmis_admins', 'admins', err));
 }
 
 // Every listener calls this so that whichever data source finishes loading
@@ -2807,8 +2660,6 @@ function renderAllPages(){
   renderReportsPage();
   renderAlertsPage();
   scheduleAlertScan();
-  maybeEnterPortal();
-  if (portalLearnerId) renderPortal();
 }
 
 // ---------------- SKELETON LOADERS ----------------
@@ -3239,7 +3090,6 @@ function buildDetailRow(e){
       <button class="detail-save" id="detail-save-${e.id}">Save changes</button>
     </div>
     <div class="detail-actions" style="justify-content:flex-start;margin:0 0 10px;">
-      <button class="btn-soft" id="detail-portal-${e.id}">Portal view</button>
       <button class="btn-soft" id="detail-suspend-${e.id}">${e.status === 'suspended' ? 'Reinstate learner' : 'Suspend learner'}</button>
       <button class="btn-danger" id="detail-delete-${e.id}">Delete learner</button>
     </div>
@@ -3249,7 +3099,6 @@ function buildDetailRow(e){
 
   setTimeout(() => {
     wireLearnerPoe(e, td);
-    document.getElementById(`detail-portal-${e.id}`).addEventListener('click', () => enterPortal(e.learnerId, true));
     document.getElementById(`detail-suspend-${e.id}`).addEventListener('click', () => suspendEnrollments([e.id], e.status !== 'suspended'));
     document.getElementById(`detail-delete-${e.id}`).addEventListener('click', () => deleteEnrollments([e.id]));
     const rangeEl = document.getElementById(`detail-range-${e.id}`);
@@ -3401,7 +3250,7 @@ function ymdOf(d){
 }
 function defaultReviewerName(){
   const el = document.getElementById('topbar-admin-name');
-  return (el && el.textContent.trim()) || 'Admin';
+  return (el && el.textContent.trim()) || 'User';
 }
 function signoffLineHtml(st, status){
   if (status !== 'approved' && status !== 'rejected') return '';
@@ -5213,7 +5062,7 @@ document.getElementById('send-message-btn').addEventListener('click', async () =
   btn.innerHTML = '<span class="spinner"></span>Sending…';
   await withDataOverlay('Sending…', async () => {
     const msgRef = push(ref(db, `lmis_messages/${learnerId}`));
-    await set(msgRef, { body, createdAt: Date.now(), from: 'admin' });
+    await set(msgRef, { body, createdAt: Date.now() });
   });
   textEl.value = '';
   btn.disabled = false;
@@ -6557,205 +6406,7 @@ function renderAlertsPage(){
   document.getElementById('filter-alert-type').addEventListener('change', renderAlertsPage);
 })();
 
-// ---------------- LEARNER PORTAL ----------------
-let portalLearnerId = null;
-let portalPreview = false;
-let portalModeChecked = false;
 let currentAuthUser = null;
-
-function enterPortal(learnerId, preview){
-  portalLearnerId = learnerId;
-  portalPreview = !!preview;
-  document.getElementById('portal-screen').classList.add('active');
-  loginScreen.style.display = 'none';
-  appScreen.classList.remove('active');
-  document.getElementById('portal-banner').style.display = portalPreview ? '' : 'none';
-  document.getElementById('portal-exit-btn').style.display = portalPreview ? '' : 'none';
-  document.getElementById('portal-dashboard-btn').style.display =
-    (currentAuthUser && cachedAdmins[currentAuthUser.uid]) ? '' : 'none';
-  renderPortal();
-}
-
-function exitPortal(){
-  portalLearnerId = null;
-  portalPreview = false;
-  document.getElementById('portal-screen').classList.remove('active');
-  appScreen.classList.add('active');
-}
-
-// A signed-in user whose e-mail matches a learner record gets the portal,
-// unless they are also a dashboard admin (then they may switch).
-function maybeEnterPortal(){
-  if (portalModeChecked || portalLearnerId) return;
-  if (!currentAuthUser || !dataLoaded.learners || !dataLoaded.admins) return;
-  const email = (currentAuthUser.email || '').toLowerCase();
-  if (!email) return;
-  const match = Object.entries(cachedLearners).find(([, l]) => ((l.email || '').toLowerCase() === email));
-  if (!match){ portalModeChecked = true; return; }
-  portalModeChecked = true;
-  enterPortal(match[0], !!cachedAdmins[currentAuthUser.uid]);
-}
-
-function renderPortal(){
-  const lid = portalLearnerId;
-  if (!lid) return;
-  const learner = cachedLearners[lid];
-  if (!learner) return;
-
-  document.getElementById('portal-headline').textContent = `Welcome back, ${(learner.name || 'learner').split(' ')[0]}`;
-  document.getElementById('portal-sub').textContent = learner.email || '';
-
-  const enrollments = Object.entries(cachedEnrollments).filter(([, e]) => e.learnerId === lid);
-  const courseIds = new Set(enrollments.map(([, e]) => e.courseId));
-
-  // ---- per-course cards ----
-  const wrap = document.getElementById('portal-enrollments');
-  wrap.innerHTML = '';
-  if (!enrollments.length){
-    wrap.innerHTML = `<div class="portal-enroll-card"><div class="empty-state portal-empty">You are not enrolled in any course yet.</div></div>`;
-  }
-  enrollments.forEach(([eid, e]) => {
-    const course = cachedCourses[e.courseId] || {};
-    const facilitator = cachedFacilitators[course.facilitatorId] || {};
-    const items = poeItemsForCourse(e.courseId);
-    const statusMap = cachedPoeStatus[eid] || {};
-    const approved = items.filter(([itemId]) => (statusMap[itemId] || {}).status === 'approved').length;
-    const poePct = items.length ? Math.round(approved / items.length * 100) : null;
-    const att = attOverall(lid, e.courseId);
-    const card = document.createElement('div');
-    card.className = 'portal-enroll-card';
-    card.style.marginBottom = '18px';
-    card.innerHTML = `
-      <div class="portal-enroll-head">
-        <h2>${escapeHtml(course.title || 'Course')}</h2>
-        <span class="pill ${e.status}">${escapeHtml(statusLabel(e.status))}</span>
-      </div>
-      <div class="portal-stats">
-        <div class="portal-stat"><div class="v">${e.progressPct || 0}%</div><div class="l">Course progress</div></div>
-        <div class="portal-stat"><div class="v">${att.pct === null ? '—' : att.pct + '%'}</div><div class="l">Attendance</div></div>
-        <div class="portal-stat"><div class="v">${poePct === null ? '—' : poePct + '%'}</div><div class="l">POE approved${items.length ? ` (${approved}/${items.length})` : ''}</div></div>
-        <div class="portal-stat"><div class="v">${escapeHtml(facilitator.name || '—')}</div><div class="l">Facilitator</div></div>
-      </div>
-      ${items.length ? `
-      <div class="section-label" style="margin-bottom:4px;">Portfolio of Evidence</div>
-      <div>${items.map(([itemId, item]) => {
-        const st = statusMap[itemId] || {};
-        const cur = st.status || 'not-submitted';
-        return `
-          <div class="portal-poe-row">
-            <div><div class="item-label">${escapeHtml(item.label || 'Evidence item')}</div>
-            ${signoffLineHtml(st, cur)}</div>
-            <span class="pill ${cur}">${escapeHtml(poeStatusLabel(cur))}</span>
-          </div>`;
-      }).join('')}</div>` : ''}`;
-    wrap.appendChild(card);
-  });
-
-  // ---- upcoming sessions ----
-  const today = todayStr();
-  const upcoming = Object.entries(cachedSessions)
-    .filter(([, se]) => courseIds.has(se.courseId) && (se.date || '') >= today && (se.status || 'scheduled') !== 'cancelled')
-    .sort((a, b) => `${a[1].date || ''} ${a[1].startTime || ''}`.localeCompare(`${b[1].date || ''} ${b[1].startTime || ''}`))
-    .slice(0, 6);
-  const sessEl = document.getElementById('portal-sessions');
-  sessEl.innerHTML = '';
-  upcoming.forEach(([, se]) => {
-    const course = cachedCourses[se.courseId];
-    const row = document.createElement('div');
-    row.className = 'mini-row';
-    row.style.cursor = 'default';
-    row.innerHTML = `
-      <div class="mini-main"><strong>${escapeHtml(se.title || 'Session')}</strong>
-      <span>${escapeHtml(course ? (course.title || '') : '')}${se.venue ? ' · ' + escapeHtml(se.venue) : ''}</span></div>
-      <div class="when">${escapeHtml(fmtShortDate(se.date))}${se.startTime ? ' ' + escapeHtml(se.startTime) : ''}</div>`;
-    sessEl.appendChild(row);
-  });
-  if (!upcoming.length) sessEl.innerHTML = `<div class="empty-state portal-empty">No upcoming sessions.</div>`;
-
-  // ---- attendance history ----
-  const attListEl = document.getElementById('portal-attendance');
-  attListEl.innerHTML = '';
-  const pastRows = Object.entries(cachedSessions)
-    .map(([sid, se]) => ({ se, mark: (cachedAttendance[sid] || {})[lid] }))
-    .filter(r => r.mark && courseIds.has(r.se.courseId))
-    .sort((a, b) => (b.se.date || '').localeCompare(a.se.date || ''))
-    .slice(0, 8);
-  pastRows.forEach(({ se, mark }) => {
-    const cls = mark.status === 'present' ? 'active' : mark.status === 'late' ? 'suspended' : mark.status === 'excused' ? 'completed' : 'at-risk';
-    const row = document.createElement('div');
-    row.className = 'mini-row';
-    row.style.cursor = 'default';
-    row.innerHTML = `
-      <div class="mini-main"><strong>${escapeHtml(se.title || 'Session')}</strong>
-      <span>${escapeHtml(fmtSessionDate(se.date))}</span></div>
-      <span class="pill ${cls}">${escapeHtml(ATT_STATUS[mark.status] || mark.status || 'Marked')}</span>`;
-    attListEl.appendChild(row);
-  });
-  if (!pastRows.length) attListEl.innerHTML = `<div class="empty-state portal-empty">No attendance recorded yet.</div>`;
-
-  // ---- announcements ----
-  const annEl = document.getElementById('portal-announcements');
-  annEl.innerHTML = '';
-  const anns = Object.entries(cachedAnnouncements)
-    .filter(([, a]) => !a.courseId || courseIds.has(a.courseId))
-    .sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0))
-    .slice(0, 5);
-  anns.forEach(([, a]) => {
-    const row = document.createElement('div');
-    row.className = 'mini-row';
-    row.style.cursor = 'default';
-    row.innerHTML = `
-      <div class="mini-main"><strong>${escapeHtml(a.title || 'Announcement')}</strong>
-      <span>${escapeHtml(a.body || '')}</span></div>
-      <div class="when">${escapeHtml(timeAgo(a.createdAt))}</div>`;
-    annEl.appendChild(row);
-  });
-  if (!anns.length) annEl.innerHTML = `<div class="empty-state portal-empty">No announcements yet.</div>`;
-
-  renderPortalMessages();
-}
-
-function renderPortalMessages(){
-  const lid = portalLearnerId;
-  const threadEl = document.getElementById('portal-messages');
-  if (!lid || !threadEl) return;
-  threadEl.innerHTML = '';
-  const msgs = Object.entries(cachedMessages[lid] || {}).sort((a, b) => (a[1].createdAt || 0) - (b[1].createdAt || 0));
-  if (!msgs.length){
-    threadEl.innerHTML = `<div class="empty-state portal-empty">No messages yet — say hello.</div>`;
-    return;
-  }
-  msgs.forEach(([, m]) => {
-    const bubble = document.createElement('div');
-    bubble.className = 'message-bubble' + (m.from === 'learner' ? ' mine' : '');
-    bubble.innerHTML = `<p>${escapeHtml(m.body || '')}</p><span class="msg-time">${escapeHtml(timeAgo(m.createdAt))}</span>`;
-    threadEl.appendChild(bubble);
-  });
-}
-
-document.getElementById('portal-send-btn').addEventListener('click', async () => {
-  const lid = portalLearnerId;
-  const textEl = document.getElementById('portal-message-text');
-  const body = textEl.value.trim();
-  if (!lid || !body) return;
-  const btn = document.getElementById('portal-send-btn');
-  btn.disabled = true;
-  await withDataOverlay('Sending…', async () => {
-    const msgRef = push(ref(db, `lmis_messages/${lid}`));
-    await set(msgRef, { body, createdAt: Date.now(), from: 'learner' });
-  });
-  textEl.value = '';
-  btn.disabled = false;
-});
-
-document.getElementById('portal-signout-btn').addEventListener('click', () => {
-  document.getElementById('portal-screen').classList.remove('active');
-  portalLearnerId = null;
-  portalPreview = false;
-  signOut(auth);
-});
-document.getElementById('portal-exit-btn').addEventListener('click', exitPortal);
-document.getElementById('portal-dashboard-btn').addEventListener('click', exitPortal);
 
 // ---------------- helpers ----------------
 function escapeHtml(str){
