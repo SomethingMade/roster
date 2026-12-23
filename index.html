@@ -1290,6 +1290,23 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3.5h9l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M14 3.5V8h5"/><path d="M8.5 12.5h7M8.5 16h7M8.5 9.5h2"/></svg>
       <span class="nav-label">Reports</span>
     </div>
+    <div class="nav-group" id="nav-group-finance">
+      <button type="button" class="nav-group-head" aria-expanded="false" aria-controls="nav-sub-finance" title="Finance">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h11v3"/><rect x="4" y="7" width="16" height="12" rx="2.5"/><circle cx="16" cy="13" r="1.1"/></svg>
+        <span class="nav-label">Finance</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <div class="nav-sub" id="nav-sub-finance">
+        <div class="nav-item" data-page="finance-overview" title="Finance Overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg>
+          <span class="nav-label">Overview</span>
+        </div>
+        <div class="nav-item" data-page="finance-learners" title="Learner Finance">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2v9.6M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/></svg>
+          <span class="nav-label">Learner finance</span>
+        </div>
+      </div>
+    </div>
     <div class="nav-group" id="nav-group-academics">
       <button type="button" class="nav-group-head" aria-expanded="false" aria-controls="nav-sub-academics" title="Academics">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5 12 5l10 4.5-10 4.5L2 9.5Z"/><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5"/><path d="M22 9.5V15"/></svg>
@@ -1861,6 +1878,69 @@
       <div class="empty-state" id="alerts-empty" style="display:none;">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.3 2.3 4.8-5"/></svg>
         <span id="alerts-empty-text">No open alerts — everything looks healthy.</span>
+      </div>
+    </section>
+
+    <!-- FINANCE: OVERVIEW -->
+    <section class="page" id="page-finance-overview">
+      <div class="page-head"><h1>Finance overview</h1></div>
+      <p class="sub" style="margin:-8px 0 16px;font-size:13px;color:var(--text-soft);">Each learner draws the monthly fee from their allocated amount. These metrics roll up every allocation in the roster.</p>
+      <div class="alert-settings">
+        <span class="cell-sub">Monthly fee per learner:</span>
+        <label class="alert-cfg">R <input type="number" id="cfg-monthly-fee" min="0" step="100" value="2500"></label>
+        <button class="btn-ghost" id="finance-apply-cfg" type="button">Apply</button>
+        <span class="cell-sub">Months are billed from each learner's programme start date.</span>
+      </div>
+      <div class="report-kpis" id="finance-kpis"></div>
+      <div class="panel-grid">
+        <div class="panel-card">
+          <div class="section-label">Remaining balance by course</div>
+          <div class="bar-list" id="finance-course-bars"></div>
+        </div>
+        <div class="panel-card">
+          <div class="section-label">Funding attention</div>
+          <div class="mini-list" id="finance-attention"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINANCE: LEARNER FINANCE -->
+    <section class="page" id="page-finance-learners">
+      <div class="page-head">
+        <h1>Learner finance</h1>
+        <button class="btn-ghost" id="export-finance-btn" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          Export
+        </button>
+      </div>
+      <p class="sub" style="margin:-8px 0 16px;font-size:13px;color:var(--text-soft);">The monthly fee is drawn down from each learner's allocated amount. Click a row to set or adjust the allocation.</p>
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input type="text" id="finance-search" placeholder="Search learners…">
+        </div>
+        <select id="filter-finance-course"><option value="">All courses</option></select>
+        <select id="filter-finance-status">
+          <option value="">All statuses</option>
+          <option value="healthy">Healthy</option>
+          <option value="low">Low</option>
+          <option value="depleted">Depleted</option>
+          <option value="unallocated">No allocation</option>
+        </select>
+        <div class="fill-space"></div>
+        <span class="cell-sub" id="finance-summary"></span>
+      </div>
+      <div class="table-card">
+        <table class="record-table">
+          <thead>
+            <tr><th>Learner</th><th>Course</th><th>Allocated</th><th>Monthly fee</th><th>Months billed</th><th>Used</th><th>Remaining</th><th>Status</th></tr>
+          </thead>
+          <tbody id="finance-tbody"></tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="finance-empty" style="display:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2v9.6M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/></svg>
+        <span id="finance-empty-text">No learners to show yet.</span>
       </div>
     </section>
 
@@ -2803,6 +2883,8 @@ function renderAllPages(){
   renderReportsPage();
   renderAlertsPage();
   renderMaterialsPage();
+  renderFinanceOverviewPage();
+  renderFinanceLearnersPage();
   scheduleAlertScan();
 }
 
@@ -3236,6 +3318,10 @@ function buildDetailRow(e){
           <option value="withdrawn" ${e.status==='withdrawn'?'selected':''}>Withdrawn</option>
         </select>
       </div>
+      <div class="detail-col">
+        <label>Allocated amount (R)</label>
+        <input type="number" id="detail-alloc-${e.id}" min="0" step="100" placeholder="0" value="${Number((cachedLearners[e.learnerId] || {}).allocatedAmount || 0)}">
+      </div>
       <button class="detail-save" id="detail-save-${e.id}">Save changes</button>
     </div>
     <div class="detail-actions" style="justify-content:flex-start;margin:0 0 10px;">
@@ -3257,13 +3343,17 @@ function buildDetailRow(e){
     saveBtn.addEventListener('click', async () => {
       const newPct = parseInt(rangeEl.value, 10);
       const newStatus = document.getElementById(`detail-status-${e.id}`).value;
+      const allocVal = Math.max(0, Number(document.getElementById(`detail-alloc-${e.id}`).value) || 0);
       saveBtn.disabled = true;
       saveBtn.innerHTML = '<span class="spinner"></span>Saving…';
       await withDataOverlay('Saving…', async () => {
-        await update(ref(db, `lmis_enrollments/${e.id}`), {
-          progressPct: newPct,
-          status: newStatus,
-          lastActivityAt: Date.now()
+        await update(ref(db), {
+          [`lmis_enrollments/${e.id}`]: {
+            progressPct: newPct,
+            status: newStatus,
+            lastActivityAt: Date.now()
+          },
+          [`lmis_learners/${e.learnerId}/allocatedAmount`]: allocVal
         });
       });
       expandedEnrollmentId = null;
@@ -3359,7 +3449,7 @@ document.getElementById('bulk-clear-btn').addEventListener('click', () => { sele
 const PROFILE_GROUPS = [
   ['Personal', [['idNumber','ID number'],['gender','Gender'],['race','Race'],['age','Age'],['disability','Disability'],['youth','Youth'],['rsaCitizen','RSA citizen'],['phone','Cellphone'],['email','Email']]],
   ['Location', [['province','Province'],['municipality','District / municipality'],['residentialArea','Residential area'],['areaType','Urban / rural']]],
-  ['Programme', [['programmeType','Programme type'],['qualification','Qualification'],['nqfLevel','NQF level'],['ofoCode','OFO code'],['startDate','Start date'],['endDate','End date'],['funded','SETA / industry funded'],['amountSpent','Amount spent']]],
+  ['Programme', [['programmeType','Programme type'],['qualification','Qualification'],['nqfLevel','NQF level'],['ofoCode','OFO code'],['startDate','Start date'],['endDate','End date'],['funded','SETA / industry funded'],['allocatedAmount','Allocated amount'],['amountSpent','Amount spent']]],
   ['Employer', [['employer','Employer'],['employerReg','Registration / SDL no.'],['employerContact','Contact'],['hostEmployer','Host employer']]],
   ['Training provider', [['provider','Provider'],['providerAccred','Accreditation no.'],['providerContact','Contact'],['providerType','Private / public']]]
 ];
@@ -3369,7 +3459,7 @@ function buildLearnerProfileHtml(e){
   if (!hasProfile) return '';
   const fmt = (k, v) => {
     if (v === undefined || v === null || v === '') return '—';
-    if (k === 'amountSpent' && !isNaN(Number(v))) return 'R ' + Number(v).toLocaleString('en-ZA', { minimumFractionDigits: 2 });
+    if ((k === 'amountSpent' || k === 'allocatedAmount') && !isNaN(Number(v))) return 'R ' + Number(v).toLocaleString('en-ZA', { minimumFractionDigits: 2 });
     if (k === 'startDate' || k === 'endDate') return formatCourseDate(v);
     return escapeHtml(String(v));
   };
@@ -5316,6 +5406,7 @@ const LEARNER_FIELDS = [
   ['residentialArea','SPECIFY LEARNER RESIDENTIAL  AREA',/^specify.*residential/],
   ['areaType','IS THE LEARNER RESIDENTIAL AREA URBAN / RURAL',/^is.*residential.*(urban|rural)/],
   ['funded','IS THE PROGRAMME SETA /INDUSTRY FUNDED ',/funded/],
+  ['allocatedAmount','AMOUNT ALLOCATED PER LEARNER',/amountalloc|allocatedamount|allocated/],
   ['amountSpent','AMOUNT SPENT PER LEARNER',/amountspent/],
   ['race','RACE',/^race$/],
   ['gender','GENDER',/^(gender|sex)$/],
@@ -5546,7 +5637,7 @@ document.getElementById('bulk-import-btn').addEventListener('click', async () =>
           Object.entries(r.vals).forEach(([k, val]) => {
             if (k === 'course' || val === '' || val == null) return;
             if (k === 'phone' || k === 'email') return;
-            learner[k] = ((k === 'amountSpent' || k === 'age') && val !== '' && !isNaN(Number(val))) ? Number(val) : val;
+            learner[k] = ((k === 'amountSpent' || k === 'allocatedAmount' || k === 'age') && val !== '' && !isNaN(Number(val))) ? Number(val) : val;
           });
           updates[`lmis_learners/${lKey}`] = learner;
           const enr = { learnerId: lKey, courseId, status: 'active', progressPct: 0, lastActivityAt: Date.now() };
@@ -6779,6 +6870,269 @@ document.getElementById('material-form').addEventListener('submit', async (e) =>
   e.target.reset();
   closeModal('material-modal-overlay');
 });
+
+// ---------------- FINANCE ----------------
+// Each learner draws a monthly fee (default R 2 500) from their allocated
+// amount, billed per calendar month from their programme start date.
+function financeCfg(){
+  let cfg = { monthlyFee: 2500 };
+  try {
+    const raw = localStorage.getItem('roster_finance_cfg');
+    if (raw) cfg = { ...cfg, ...JSON.parse(raw) };
+  } catch (err) {}
+  return cfg;
+}
+function saveFinanceCfg(cfg){
+  try { localStorage.setItem('roster_finance_cfg', JSON.stringify(cfg)); } catch (err) {}
+}
+function fmtRand(v){ return 'R ' + Number(v || 0).toLocaleString('en-ZA'); }
+function fmtRandShort(v){
+  const n = Number(v || 0);
+  return n >= 1000 ? 'R ' + Math.round(n / 1000) + 'k' : fmtRand(n);
+}
+function financeMonthsBilled(startDate){
+  if (!startDate) return 1;
+  const s = new Date(String(startDate).length <= 10 ? startDate + 'T00:00:00' : startDate);
+  if (isNaN(s)) return 1;
+  const n = new Date();
+  const months = (n.getFullYear() - s.getFullYear()) * 12 + (n.getMonth() - s.getMonth()) + 1;
+  return months > 0 ? months : 0;
+}
+function learnerFinance(e, learner, course){
+  const fee = financeCfg().monthlyFee;
+  const allocated = Math.max(0, Number((learner || {}).allocatedAmount || 0));
+  const startDate = (learner && learner.startDate) || (course && course.startDate) || null;
+  const months = financeMonthsBilled(startDate);
+  const accrual = months * fee;
+  const used = allocated ? Math.min(allocated, accrual) : 0;
+  const remaining = allocated - used;
+  const status = !allocated ? 'unallocated' : remaining <= 0 ? 'depleted' : (fee > 0 && remaining < fee * 2) ? 'low' : 'healthy';
+  const runway = fee > 0 ? Math.floor(remaining / fee) : 0;
+  return { fee, allocated, months, accrual, used, remaining, status, runway, startDate };
+}
+const FINANCE_STATUS_META = {
+  healthy: { label:'Healthy', pill:'active' },
+  low: { label:'Low', pill:'suspended' },
+  depleted: { label:'Depleted', pill:'at-risk' },
+  unallocated: { label:'No allocation', pill:'withdrawn' },
+};
+function financeRows(){
+  return Object.entries(cachedEnrollments).map(([id, e]) => {
+    const learner = cachedLearners[e.learnerId] || {};
+    const course = cachedCourses[e.courseId] || {};
+    return { id, e, learner, course, fin: learnerFinance(e, learner, course) };
+  });
+}
+
+function renderFinanceOverviewPage(){
+  const kpisEl = document.getElementById('finance-kpis');
+  if (!kpisEl) return;
+  const barsEl = document.getElementById('finance-course-bars');
+  const attEl = document.getElementById('finance-attention');
+
+  if (!allDataLoaded()){
+    kpisEl.innerHTML = [1,2,3,4,5,6].map(() => `<div class="rk-card">${skel('52px','23px')}<div style="margin-top:6px;">${skel('84px','11px')}</div></div>`).join('');
+    barsEl.innerHTML = [1,2,3].map(() => `<div class="bar-row"><div class="name">${skel('88px','13px')}</div><div class="track">${skel('100%','7px')}</div><div class="count">${skel('34px','12px')}</div></div>`).join('');
+    attEl.innerHTML = [1,2,3].map(() => `<div class="mini-row"><div class="mini-main">${skel('160px','13px')}</div><div class="when">${skel('52px','12px')}</div></div>`).join('');
+    return;
+  }
+
+  const rows = financeRows();
+  const fee = financeCfg().monthlyFee;
+  const totalAllocated = rows.reduce((s, r) => s + r.fin.allocated, 0);
+  const totalUsed = rows.reduce((s, r) => s + r.fin.used, 0);
+  const totalRemaining = totalAllocated - totalUsed;
+  const activeCount = rows.filter(r => r.e.status === 'active' || r.e.status === 'at-risk').length;
+  const monthlyBurn = activeCount * fee;
+  const runwayMonths = monthlyBurn > 0 ? Math.floor(totalRemaining / monthlyBurn) : null;
+  const avgAlloc = rows.length ? Math.round(totalAllocated / rows.length) : 0;
+
+  kpisEl.innerHTML = [
+    [fmtRand(totalAllocated), 'Total allocated'],
+    [fmtRand(totalUsed), 'Utilised to date'],
+    [fmtRand(totalRemaining), 'Remaining balance'],
+    [fmtRand(monthlyBurn), 'Monthly burn (active)'],
+    [fmtRand(avgAlloc), 'Average allocation'],
+    [runwayMonths === null ? '—' : runwayMonths + ' mo', 'Balance runway'],
+  ].map(([v, l]) => `<div class="rk-card"><div class="rk-v">${escapeHtml(v)}</div><div class="rk-l">${l}</div></div>`).join('');
+
+  // remaining balance by course
+  barsEl.innerHTML = '';
+  const courseIds = Object.keys(cachedCourses);
+  const perCourse = courseIds.map(cid => {
+    const crows = rows.filter(r => r.e.courseId === cid);
+    return {
+      title: (cachedCourses[cid] || {}).title || 'Untitled course',
+      remaining: crows.reduce((s, r) => s + r.fin.remaining, 0),
+    };
+  });
+  const maxRem = Math.max(1, ...perCourse.map(c => c.remaining));
+  perCourse.forEach(c => {
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    row.innerHTML = `
+      <div class="name">${escapeHtml(c.title)}</div>
+      <div class="track"><div class="fill" style="width:${(c.remaining / maxRem * 100)}%"></div></div>
+      <div class="count">${escapeHtml(fmtRandShort(c.remaining))}</div>`;
+    barsEl.appendChild(row);
+  });
+  if (!courseIds.length) barsEl.innerHTML = `<div class="empty-state">No courses yet.</div>`;
+
+  // funding attention
+  attEl.innerHTML = '';
+  const needs = rows.filter(r => r.fin.status !== 'healthy')
+    .sort((a, b) => a.fin.remaining - b.fin.remaining)
+    .slice(0, 6);
+  needs.forEach(r => {
+    const meta = FINANCE_STATUS_META[r.fin.status] || FINANCE_STATUS_META.unallocated;
+    const row = document.createElement('div');
+    row.className = 'mini-row';
+    row.innerHTML = `
+      <div class="mini-main"><strong>${escapeHtml(r.learner.name || 'Unknown learner')}</strong>
+      <span>${r.fin.status === 'unallocated'
+        ? 'No allocated amount set'
+        : escapeHtml(fmtRand(r.fin.remaining)) + ' remaining · ' + r.fin.runway + ' month' + (r.fin.runway === 1 ? '' : 's') + ' of runway'}</span></div>
+      <span class="pill ${meta.pill}">${meta.label}</span>`;
+    row.addEventListener('click', () => jumpToLearner(r.learner.name || ''));
+    attEl.appendChild(row);
+  });
+  if (!needs.length) attEl.innerHTML = `<div class="empty-state">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.3 2.3 4.8-5"/></svg>
+    Every learner is comfortably funded.</div>`;
+}
+
+let expandedFinanceId = null;
+let financeExport = [];
+
+function renderFinanceLearnersPage(){
+  const tbody = document.getElementById('finance-tbody');
+  if (!tbody) return;
+  const emptyEl = document.getElementById('finance-empty');
+  const emptyText = document.getElementById('finance-empty-text');
+  const summaryEl = document.getElementById('finance-summary');
+
+  const fEl = document.getElementById('filter-finance-course');
+  const prevF = fEl.value;
+  fEl.innerHTML = '<option value="">All courses</option>' + sessionCourseOptions();
+  fEl.value = cachedCourses[prevF] ? prevF : '';
+  const q = document.getElementById('finance-search').value.trim().toLowerCase();
+  const cFilter = fEl.value;
+  const sFilter = document.getElementById('filter-finance-status').value;
+
+  if (!allDataLoaded()){
+    emptyEl.style.display = 'none';
+    summaryEl.textContent = '';
+    tbody.innerHTML = [1,2,3].map(() => `
+      <tr><td>${skel('120px','14px')}</td><td>${skel('100px','14px')}</td><td>${skel('64px','14px')}</td>
+      <td>${skel('52px','14px')}</td><td>${skel('42px','14px')}</td><td>${skel('64px','14px')}</td>
+      <td>${skel('64px','14px')}</td><td>${skel('58px','20px')}</td></tr>`).join('');
+    return;
+  }
+
+  let rows = financeRows();
+  if (cFilter) rows = rows.filter(r => r.e.courseId === cFilter);
+  if (sFilter) rows = rows.filter(r => r.fin.status === sFilter);
+  if (q) rows = rows.filter(r => `${r.learner.name || ''} ${r.learner.email || ''}`.toLowerCase().includes(q));
+  rows.sort((a, b) => (a.learner.name || '').toLowerCase().localeCompare((b.learner.name || '').toLowerCase()));
+
+  summaryEl.textContent = rows.length ? `${rows.length} learner${rows.length === 1 ? '' : 's'}` : '';
+  financeExport = [['Learner','Email','Course','Allocated','Monthly fee','Months billed','Accrued','Used','Remaining','Runway months','Status']];
+
+  tbody.innerHTML = '';
+  if (!rows.length){
+    emptyEl.style.display = 'block';
+    emptyText.textContent = Object.keys(cachedEnrollments).length
+      ? 'No learners match this filter.'
+      : 'No learners to show yet.';
+    return;
+  }
+  emptyEl.style.display = 'none';
+
+  rows.forEach(r => {
+    const meta = FINANCE_STATUS_META[r.fin.status] || FINANCE_STATUS_META.unallocated;
+    financeExport.push([
+      r.learner.name || '', r.learner.email || '', r.course.title || '',
+      r.fin.allocated, r.fin.fee, r.fin.months, r.fin.accrual,
+      r.fin.used, r.fin.remaining, r.fin.runway, meta.label
+    ]);
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><div class="cell-name">${escapeHtml(r.learner.name || 'Unknown learner')}</div><div class="cell-sub">${escapeHtml(r.learner.email || '')}</div></td>
+      <td>${escapeHtml(r.course.title || 'Unknown course')}</td>
+      <td>${r.fin.allocated ? escapeHtml(fmtRand(r.fin.allocated)) : '<span class="cell-sub">—</span>'}</td>
+      <td><span class="cell-sub">${escapeHtml(fmtRand(r.fin.fee))}</span></td>
+      <td>${r.fin.months}</td>
+      <td>${escapeHtml(fmtRand(r.fin.used))}</td>
+      <td><strong>${escapeHtml(fmtRand(r.fin.remaining))}</strong></td>
+      <td><span class="pill ${meta.pill}">${meta.label}</span></td>`;
+    tr.addEventListener('click', () => {
+      expandedFinanceId = expandedFinanceId === r.id ? null : r.id;
+      renderFinanceLearnersPage();
+    });
+    tbody.appendChild(tr);
+    if (expandedFinanceId === r.id) tbody.appendChild(buildFinanceDetailRow(r));
+  });
+
+  tbody.querySelectorAll('[id^="fin-save-"]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const id = btn.dataset.id;
+      const row = rows.find(x => x.id === id);
+      if (!row || !row.e.learnerId) return;
+      const val = Math.max(0, Number(document.getElementById(`fin-alloc-${id}`).value) || 0);
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span>Saving…';
+      await withDataOverlay('Saving…', async () => {
+        await update(ref(db, `lmis_learners/${row.e.learnerId}`), { allocatedAmount: val });
+      });
+    });
+  });
+}
+
+function buildFinanceDetailRow(r){
+  const tr = document.createElement('tr');
+  tr.className = 'detail-row';
+  const td = document.createElement('td');
+  td.colSpan = 8;
+  const started = r.fin.startDate ? formatCourseDate(r.fin.startDate) : '—';
+  td.innerHTML = `
+    <div class="detail-panel">
+      <div class="detail-col">
+        <label>Allocated amount (R)</label>
+        <input type="number" id="fin-alloc-${r.id}" min="0" step="100" value="${r.fin.allocated}">
+      </div>
+      <div class="detail-col">
+        <label>Programme started</label>
+        <div class="cell-sub">${escapeHtml(started)}</div>
+      </div>
+      <div class="detail-col">
+        <label>Runway</label>
+        <div class="cell-sub">${r.fin.runway} month${r.fin.runway === 1 ? '' : 's'} at ${escapeHtml(fmtRand(r.fin.fee))}/month</div>
+      </div>
+      <button class="detail-save" id="fin-save-${r.id}" data-id="${r.id}">Save allocation</button>
+    </div>`;
+  tr.appendChild(td);
+  return tr;
+}
+
+(function wireFinance(){
+  const applyBtn = document.getElementById('finance-apply-cfg');
+  if (!applyBtn) return;
+  const cfg = financeCfg();
+  document.getElementById('cfg-monthly-fee').value = cfg.monthlyFee;
+  applyBtn.addEventListener('click', () => {
+    const fee = Math.max(0, parseInt(document.getElementById('cfg-monthly-fee').value, 10) || 2500);
+    saveFinanceCfg({ monthlyFee: fee });
+    renderFinanceOverviewPage();
+    renderFinanceLearnersPage();
+  });
+  document.getElementById('finance-search').addEventListener('input', renderFinanceLearnersPage);
+  document.getElementById('filter-finance-course').addEventListener('change', renderFinanceLearnersPage);
+  document.getElementById('filter-finance-status').addEventListener('change', renderFinanceLearnersPage);
+  document.getElementById('export-finance-btn').addEventListener('click', () => {
+    if (financeExport.length <= 1){ alert('Nothing to export yet.'); return; }
+    downloadCsv('learner-finance.csv', financeExport);
+  });
+})();
 
 // ---------------- helpers ----------------
 function escapeHtml(str){
