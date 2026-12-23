@@ -1,0 +1,71 @@
+// Firebase Storage rules for Roster (newstart-64c43).
+//
+// The app only ever uses two prefixes, both written/read/deleted by
+// signed-in staff from the Roster dashboard:
+//   course_materials/{courseId}/{materialId}_{fileName}
+//     Course documents uploaded from the course detail view.
+//   learning_materials/{materialId}_{fileName}
+//     Learning materials (videos, documents, images) uploaded from
+//     the Materials page.
+//
+// Everything else is denied by default. Files are served through the
+// tokenised URLs stored in lmis_course_materials / lmis_learning_materials
+// (see index.html), so reads are gated on sign-in, like the lmis_* data
+// in the Realtime Database `rules` file.
+//
+// Deploy with:  firebase deploy --only storage
+// (or paste this file's contents into the Firebase console:
+//  Storage > Rules). There is no firebase.json in this repo yet, so the
+//  file lives at the project root as `storage.rules`.
+
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Videos, images, PDFs, Word/Excel/PowerPoint and plain text / CSV —
+    // the file kinds the upload forms accept. An empty content type is
+    // allowed too: some browsers send none for legacy .doc/.xls files,
+    // and the dashboard stores `file.type || ''`.
+    function isAllowedFileType(contentType) {
+      return contentType == ''
+        || contentType.matches(
+          '^(image|video)/.*$'
+          + '|application/pdf$'
+          + '|application/msword$'
+          + '|application/vnd\\.ms-excel$'
+          + '|application/vnd\\.ms-powerpoint$'
+          + '|application/vnd\\.openxmlformats-officedocument\\.wordprocessingml\\.document$'
+          + '|application/vnd\\.openxmlformats-officedocument\\.spreadsheetml\\.sheet$'
+          + '|application/vnd\\.openxmlformats-officedocument\\.presentationml\\.presentation$'
+          + '|text/(plain|csv)$'
+        );
+    }
+
+    // Course documents (mostly PDFs / Office files).
+    match /course_materials/{courseId}/{file} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn()
+        && request.resource.size <= 50 * 1024 * 1024
+        && isAllowedFileType(request.resource.contentType);
+      allow delete: if isSignedIn();
+    }
+
+    // Learning materials — includes videos, so the cap is much higher.
+    match /learning_materials/{file} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn()
+        && request.resource.size <= 500 * 1024 * 1024
+        && isAllowedFileType(request.resource.contentType);
+      allow delete: if isSignedIn();
+    }
+
+    // Everything else in the bucket: no access.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
