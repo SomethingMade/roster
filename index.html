@@ -1095,6 +1095,25 @@
   }
   .alert-cfg input:focus{outline:none;border-color:var(--violet);}
 
+  /* ---------- Logbooks ---------- */
+  .lb-month{margin-bottom:18px;}
+  .lb-month-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px;}
+  .lb-month-head h4{margin:0;font-size:14px;font-weight:700;}
+  .lb-month-head .lb-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;}
+  .lb-month-head .btn-ghost,.lb-month-head .btn-danger{padding:6px 12px;font-size:12.5px;}
+  .lb-entry{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;background:var(--shell);}
+  .lb-entry-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px;}
+  .lb-entry-head strong{font-size:13.5px;}
+  .lb-entry p{margin:4px 0;font-size:13px;color:var(--text-soft);}
+  .lb-entry .lb-review-note{color:var(--coral);font-size:12.5px;}
+  .lb-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end;margin-top:6px;}
+  .lb-form .lb-wide{grid-column:span 2;}
+  .lb-form label{display:block;font-size:12.5px;color:var(--text-soft);font-weight:600;margin-bottom:6px;}
+  .lb-form input,.lb-form select,.lb-form textarea{width:100%;padding:9px 11px;border:1.5px solid var(--line-strong);border-radius:9px;background:#fff;color:var(--ink);font:inherit;font-size:13.5px;box-sizing:border-box;}
+  .lb-form input:focus,.lb-form select:focus,.lb-form textarea:focus{outline:none;border-color:var(--violet);}
+  .lb-check{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink);padding-bottom:10px;}
+  .lb-check input{width:auto;}
+
   /* ---------- Finance ---------- */
   .fin-input{
     padding:7px 10px;border:1.5px solid var(--line-strong);border-radius:8px;
@@ -1281,6 +1300,10 @@
     <div class="nav-item" data-page="poe" title="POE">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 4.5h6a1 1 0 0 1 1 1V6h1.5A1.5 1.5 0 0 1 19 7.5v12A1.5 1.5 0 0 1 17.5 21h-11A1.5 1.5 0 0 1 5 19.5v-12A1.5 1.5 0 0 1 6.5 6H8v-.5a1 1 0 0 1 1-1Z"/><path d="M9 12.5l2 2 4-4"/></svg>
       <span class="nav-label">POE</span>
+    </div>
+    <div class="nav-item" data-page="logbooks" title="Logbooks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M4 19a2 2 0 0 0 2 2h13"/><path d="M8 7h6M8 11h6"/></svg>
+      <span class="nav-label">Logbooks</span>
     </div>
     <div class="nav-item" data-page="materials" title="Learning Materials">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
@@ -1576,6 +1599,47 @@
       <div class="empty-state" id="poe-empty" style="display:none;">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 4.5h6a1 1 0 0 1 1 1V6h1.5A1.5 1.5 0 0 1 19 7.5v12A1.5 1.5 0 0 1 17.5 21h-11A1.5 1.5 0 0 1 5 19.5v-12A1.5 1.5 0 0 1 6.5 6H8v-.5a1 1 0 0 1 1-1Z"/><path d="M9 12.5l2 2 4-4"/></svg>
         <span id="poe-empty-text">Add a course and enroll a learner first.</span>
+      </div>
+    </section>
+
+    <!-- LOGBOOKS -->
+    <section class="page" id="page-logbooks">
+      <div class="page-head">
+        <h1>Logbooks</h1>
+        <button class="btn-ghost" id="export-logbooks-btn" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          Export
+        </button>
+      </div>
+      <p class="sub" style="margin:-8px 0 16px;font-size:13px;color:var(--text-soft);">Workplace training records for learners on practical / work-exposure placements. Learners start placements after 4 months in class and submit their logbook monthly. Click a learner to record a placement, add entries, and review each month.</p>
+      <div class="report-kpis" id="logbook-kpis" style="margin-bottom:22px;"></div>
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input type="text" id="logbook-search" placeholder="Search learners…">
+        </div>
+        <select id="filter-logbook-course"><option value="">All courses</option></select>
+        <select id="filter-logbook-phase">
+          <option value="">All phases</option>
+          <option value="eligible">Workplace phase (4+ months)</option>
+          <option value="classroom">Still in class</option>
+          <option value="placed">On placement</option>
+          <option value="review">Awaiting review</option>
+        </select>
+        <div class="fill-space"></div>
+        <span class="cell-sub" id="logbook-summary"></span>
+      </div>
+      <div class="table-card">
+        <table class="record-table">
+          <thead>
+            <tr><th>Learner</th><th>Course</th><th>Phase</th><th>Workplace</th><th>Entries</th><th>Hours</th><th>Latest month</th><th>Status</th></tr>
+          </thead>
+          <tbody id="logbooks-tbody"></tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="logbooks-empty" style="display:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M8 7h6M8 11h6"/></svg>
+        <span id="logbooks-empty-text">No learners to show yet.</span>
       </div>
     </section>
 
@@ -2531,6 +2595,8 @@ const storage = getStorage(app);
 // lmis_sme_assignments/{courseId} -> { smeId, assignedAt }
 // lmis_alerts/{key}          -> { type, severity, message, status, createdAt, resolvedAt, resolvedBy }
 // lmis_learning_materials/{id} -> { title, description, kind, courseId, lessonId, visibleToLearners, fileName, url, path, size, contentType, uploadedAt }
+// lmis_logbook_placements/{enrollmentId} -> { workplace, mentorName, mentorContact, startDate, endDate, createdAt, updatedAt }
+// lmis_logbook_entries/{id} -> { enrollmentId, date, moduleCode, module, taskDescription, hoursSpent, assessmentCriteria, mentorSigned, mentorName, learnerSigned, status: draft|submitted|approved|returned, reviewerNote, reviewedAt, createdAt, updatedAt }
 // Storage layout: course_materials/{courseId}/{materialId}_{filename} · learning_materials/{materialId}_{filename}
 
 let cachedSmes = {};
@@ -2555,13 +2621,17 @@ let cachedAnnouncements = {};
 let cachedMessages = {};
 let cachedAlerts = {};
 let cachedLearningMaterials = {};
+let cachedLogbookPlacements = {};
+let cachedLogbookEntries = {};
+let expandedLogbookId = null;
+let logbookExport = [];
 let expandedEnrollmentId = null;
 const selectedEnrollmentIds = new Set();
 let expandedPoeEnrollmentId = null;
 let expandedEnquiryId = null;
 let poeCourseFilterInitialized = false;
 
-const dataLoaded = { attendance:false, lessons:false, sessions:false, topics:false, modules:false, facilitators:false, courses:false, learners:false, enrollments:false, poeItems:false, poeStatus:false, enquiries:false, applications:false, announcements:false, messages:false, interventions:false, verifiers:false, verifierAssignments:false, smes:false, smeAssignments:false, alerts:false, learningMaterials:false };
+const dataLoaded = { attendance:false, lessons:false, sessions:false, topics:false, modules:false, facilitators:false, courses:false, learners:false, enrollments:false, poeItems:false, poeStatus:false, enquiries:false, applications:false, announcements:false, messages:false, interventions:false, verifiers:false, verifierAssignments:false, smes:false, smeAssignments:false, alerts:false, learningMaterials:false, logbookPlacements:false, logbookEntries:false };
 function allDataLoaded(){
   return dataLoaded.facilitators && dataLoaded.courses && dataLoaded.learners && dataLoaded.enrollments &&
     dataLoaded.poeItems && dataLoaded.poeStatus && dataLoaded.enquiries && dataLoaded.applications && dataLoaded.announcements && dataLoaded.messages && dataLoaded.interventions &&
@@ -2902,6 +2972,18 @@ function startDataListeners(){
     dataLoaded.learningMaterials = true;
     renderAllPages();
   }, (err) => loadFailed('lmis_learning_materials', 'learningMaterials', err));
+
+  onValue(ref(db, 'lmis_logbook_placements'), (snap) => {
+    cachedLogbookPlacements = snap.val() || {};
+    dataLoaded.logbookPlacements = true;
+    renderAllPages();
+  }, (err) => loadFailed('lmis_logbook_placements', 'logbookPlacements', err));
+
+  onValue(ref(db, 'lmis_logbook_entries'), (snap) => {
+    cachedLogbookEntries = snap.val() || {};
+    dataLoaded.logbookEntries = true;
+    renderAllPages();
+  }, (err) => loadFailed('lmis_logbook_entries', 'logbookEntries', err));
 }
 
 // Every listener calls this so that whichever data source finishes loading
@@ -2929,6 +3011,7 @@ function renderAllPages(){
   renderMaterialsPage();
   renderFinanceOverviewPage();
   renderFinanceLearnersPage();
+  renderLogbooksPage();
   scheduleAlertScan();
 }
 
@@ -7071,6 +7154,380 @@ document.getElementById('material-form').addEventListener('submit', async (e) =>
   e.target.reset();
   closeModal('material-modal-overlay');
 });
+
+// ---------------- LOGBOOKS ----------------
+// Workplace Training Record / Logsheet (see the template PDF): after 4 months
+// in class, learners go to a workplace for practicals / work exposure and
+// submit their logbook monthly. Each entry records date, module, task
+// description, hours spent, assessment criteria and mentor/learner
+// signatures. A month moves draft → submitted → approved (or returned for
+// correction) as the assessor reviews it.
+const LOGBOOK_WORKPLACE_MONTHS = 4;
+const LOGBOOK_STATUS_META = {
+  draft: { label: 'Draft', pill: 'withdrawn' },
+  submitted: { label: 'Awaiting review', pill: 'suspended' },
+  approved: { label: 'Approved', pill: 'active' },
+  returned: { label: 'Returned', pill: 'at-risk' },
+};
+function logbookMonthsElapsed(startDate){
+  if (!startDate) return 1;
+  const s = new Date(String(startDate).length <= 10 ? startDate + 'T00:00:00' : startDate);
+  if (isNaN(s)) return 1;
+  const n = new Date();
+  const months = (n.getFullYear() - s.getFullYear()) * 12 + (n.getMonth() - s.getMonth()) + 1;
+  return months > 0 ? months : 0;
+}
+function logbookStartDate(e, learner, course){
+  return (learner && learner.startDate) || (e && e.startDate) || (course && course.startDate) || null;
+}
+function logbookMonthKey(dateStr){
+  return String(dateStr || '').slice(0, 7);
+}
+function logbookMonthLabel(key){
+  const d = new Date(key + '-01T00:00:00');
+  return isNaN(d) ? key : d.toLocaleDateString('en-ZA', { month: 'long', year: 'numeric' });
+}
+function logbookMonthStatus(entries){
+  if (!entries.length) return null;
+  if (entries.some(e => e.status === 'returned')) return 'returned';
+  if (entries.every(e => e.status === 'approved')) return 'approved';
+  if (entries.some(e => e.status === 'submitted')) return 'submitted';
+  return 'draft';
+}
+function logbookEntriesFor(enrollmentId){
+  return Object.entries(cachedLogbookEntries)
+    .filter(([, en]) => en.enrollmentId === enrollmentId)
+    .sort((a, b) => (a[1].date || '').localeCompare(b[1].date || '') || (a[1].createdAt || 0) - (b[1].createdAt || 0));
+}
+function logbookRows(){
+  return Object.entries(cachedEnrollments).map(([id, e]) => {
+    const learner = cachedLearners[e.learnerId] || {};
+    const course = cachedCourses[e.courseId] || {};
+    const placement = cachedLogbookPlacements[id] || null;
+    const entries = logbookEntriesFor(id);
+    const monthsInClass = logbookMonthsElapsed(logbookStartDate(e, learner, course));
+    const eligible = monthsInClass >= LOGBOOK_WORKPLACE_MONTHS || !!(placement && placement.startDate);
+    const byMonth = {};
+    entries.forEach(([, en]) => { (byMonth[logbookMonthKey(en.date)] = byMonth[logbookMonthKey(en.date)] || []).push(en); });
+    const latestKey = Object.keys(byMonth).sort().pop() || null;
+    return {
+      id, e, learner, course, placement, entries, monthsInClass, eligible,
+      totalHours: entries.reduce((s, [, en]) => s + (Number(en.hoursSpent) || 0), 0),
+      latestKey, latestStatus: latestKey ? logbookMonthStatus(byMonth[latestKey]) : null,
+      awaitingReview: entries.filter(([, en]) => en.status === 'submitted').length,
+    };
+  });
+}
+function logbookPill(status){
+  const meta = LOGBOOK_STATUS_META[status] || LOGBOOK_STATUS_META.draft;
+  return `<span class="pill ${meta.pill}">${meta.label}</span>`;
+}
+
+function renderLogbooksPage(){
+  const tbody = document.getElementById('logbooks-tbody');
+  if (!tbody) return;
+  const emptyEl = document.getElementById('logbooks-empty');
+  const emptyText = document.getElementById('logbooks-empty-text');
+  const summaryEl = document.getElementById('logbook-summary');
+  const kpisEl = document.getElementById('logbook-kpis');
+
+  const fEl = document.getElementById('filter-logbook-course');
+  const prevF = fEl.value;
+  fEl.innerHTML = '<option value="">All courses</option>' + sessionCourseOptions();
+  fEl.value = cachedCourses[prevF] ? prevF : '';
+  const q = document.getElementById('logbook-search').value.trim().toLowerCase();
+  const cFilter = fEl.value;
+  const phaseFilter = document.getElementById('filter-logbook-phase').value;
+
+  if (!allDataLoaded() || !dataLoaded.logbookPlacements || !dataLoaded.logbookEntries){
+    emptyEl.style.display = 'none';
+    summaryEl.textContent = '';
+    kpisEl.innerHTML = [1,2,3,4,5,6].map(() => `<div class="rk-card">${skel('52px','23px')}<div style="margin-top:6px;">${skel('84px','11px')}</div></div>`).join('');
+    tbody.innerHTML = [1,2,3].map(() => `<tr>${[1,2,3,4,5,6,7,8].map(() => `<td>${skel('70px','14px')}</td>`).join('')}</tr>`).join('');
+    return;
+  }
+
+  // Don't clobber the open editor when a background listener re-renders.
+  if (tbody.contains(document.activeElement) && document.activeElement.id.startsWith('lb-')) return;
+
+  let rows = logbookRows();
+  if (cFilter) rows = rows.filter(r => r.e.courseId === cFilter);
+  if (phaseFilter === 'eligible') rows = rows.filter(r => r.eligible);
+  else if (phaseFilter === 'classroom') rows = rows.filter(r => !r.eligible);
+  else if (phaseFilter === 'placed') rows = rows.filter(r => r.placement && r.placement.workplace);
+  else if (phaseFilter === 'review') rows = rows.filter(r => r.awaitingReview > 0);
+  if (q) rows = rows.filter(r => `${r.learner.name || ''} ${r.learner.email || ''}`.toLowerCase().includes(q));
+  rows.sort((a, b) => (a.learner.name || '').toLowerCase().localeCompare((b.learner.name || '').toLowerCase()));
+
+  summaryEl.textContent = rows.length ? `${rows.length} learner${rows.length === 1 ? '' : 's'}` : '';
+  logbookExport = [['Learner','Email','Course','Date','Module code','Module','Task description','Hours','Assessment criteria','Mentor','Mentor signed','Learner signed','Status','Reviewer note']];
+  rows.forEach(r => r.entries.forEach(([, en]) => logbookExport.push([
+    r.learner.name || '', r.learner.email || '', r.course.title || '', en.date || '',
+    en.moduleCode || '', en.module || '', en.taskDescription || '',
+    en.hoursSpent ?? '', en.assessmentCriteria || '', en.mentorName || '',
+    en.mentorSigned ? 'Yes' : 'No', en.learnerSigned ? 'Yes' : 'No',
+    (LOGBOOK_STATUS_META[en.status] || {}).label || en.status || '', en.reviewerNote || ''
+  ])));
+
+  const allRows = logbookRows();
+  kpisEl.innerHTML = [
+    [String(allRows.filter(r => r.eligible).length), 'In workplace phase'],
+    [String(allRows.filter(r => r.placement && r.placement.workplace).length), 'On placement'],
+    [String(allRows.reduce((s, r) => s + r.entries.length, 0)), 'Entries recorded'],
+    [allRows.reduce((s, r) => s + r.totalHours, 0).toLocaleString('en-ZA'), 'Hours logged'],
+    [String(allRows.reduce((s, r) => s + r.awaitingReview, 0)), 'Awaiting review'],
+    [String(allRows.reduce((s, r) => s + r.entries.filter(([, en]) => en.status === 'returned').length, 0)), 'Returned for correction'],
+  ].map(([v, l]) => `<div class="rk-card"><div class="rk-v">${escapeHtml(v)}</div><div class="rk-l">${l}</div></div>`).join('');
+
+  tbody.innerHTML = '';
+  if (!rows.length){
+    emptyEl.style.display = 'block';
+    emptyText.textContent = Object.keys(cachedEnrollments).length
+      ? 'No learners match this filter.'
+      : 'No learners to show yet.';
+    return;
+  }
+  emptyEl.style.display = 'none';
+
+  rows.forEach(r => {
+    const phase = r.placement && r.placement.workplace
+      ? 'On placement'
+      : r.eligible ? 'Workplace phase' : `${r.monthsInClass} mo in class`;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><div class="cell-name">${escapeHtml(r.learner.name || 'Unknown learner')}</div><div class="cell-sub">${escapeHtml(r.learner.email || '')}</div></td>
+      <td>${escapeHtml(r.course.title || 'Unknown course')}</td>
+      <td><span class="cell-sub">${escapeHtml(phase)}</span></td>
+      <td>${r.placement && r.placement.workplace ? escapeHtml(r.placement.workplace) : '<span class="cell-sub">—</span>'}</td>
+      <td>${r.entries.length}</td>
+      <td>${r.totalHours.toLocaleString('en-ZA')}</td>
+      <td>${r.latestKey ? escapeHtml(logbookMonthLabel(r.latestKey)) : '<span class="cell-sub">—</span>'}</td>
+      <td>${r.latestStatus ? logbookPill(r.latestStatus) : '<span class="cell-sub">No entries yet</span>'}</td>`;
+    tr.addEventListener('click', () => {
+      expandedLogbookId = expandedLogbookId === r.id ? null : r.id;
+      renderLogbooksPage();
+    });
+    tbody.appendChild(tr);
+    if (expandedLogbookId === r.id) tbody.appendChild(buildLogbookDetailRow(r));
+  });
+
+  wireLogbookDetailActions(tbody, rows);
+}
+
+function buildLogbookDetailRow(r){
+  const tr = document.createElement('tr');
+  tr.className = 'detail-row';
+  const td = document.createElement('td');
+  td.colSpan = 8;
+  const p = r.placement || {};
+  const today = new Date();
+  const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  const moduleOptions = Object.values(cachedModules)
+    .filter(m => m.courseId === r.e.courseId)
+    .map(m => `<option value="${escapeHtml(m.title || '')}" label="${escapeHtml(m.code || '')}">`).join('');
+
+  // Entries grouped by month, newest month first
+  const byMonth = {};
+  r.entries.forEach(([id, en]) => { (byMonth[logbookMonthKey(en.date)] = byMonth[logbookMonthKey(en.date)] || []).push([id, en]); });
+  const monthsHtml = Object.keys(byMonth).sort().reverse().map(key => {
+    const items = byMonth[key];
+    const status = logbookMonthStatus(items.map(([, en]) => en));
+    const hasDraft = items.some(([, en]) => en.status === 'draft');
+    const hasSubmitted = items.some(([, en]) => en.status === 'submitted');
+    return `<div class="lb-month">
+      <div class="lb-month-head">
+        <h4>${escapeHtml(logbookMonthLabel(key))}</h4>${logbookPill(status)}
+        <span class="cell-sub">${items.length} entr${items.length === 1 ? 'y' : 'ies'} · ${items.reduce((s, [, en]) => s + (Number(en.hoursSpent) || 0), 0)} hours</span>
+        <span class="lb-actions">
+          ${hasDraft ? `<button type="button" class="btn-ghost" data-lb-submit-month="${r.id}|${key}">Submit month</button>` : ''}
+          ${hasSubmitted ? `<button type="button" class="btn-ghost" data-lb-approve-month="${r.id}|${key}">Approve month</button><button type="button" class="btn-danger" data-lb-return-month="${r.id}|${key}">Return month</button>` : ''}
+        </span>
+      </div>
+      ${items.map(([id, en]) => `
+        <div class="lb-entry">
+          <div class="lb-entry-head">
+            <strong>${escapeHtml(en.date ? formatCourseDate(en.date) : 'No date')}</strong>
+            ${en.moduleCode ? `<span class="cell-sub">${escapeHtml(en.moduleCode)}</span>` : ''}
+            ${en.module ? `<span class="cell-sub">${escapeHtml(en.module)}</span>` : ''}
+            ${en.hoursSpent !== undefined && en.hoursSpent !== '' ? `<span class="cell-sub">${en.hoursSpent} hours</span>` : ''}
+            ${logbookPill(en.status)}
+            <span style="margin-left:auto;display:flex;gap:6px;">
+              ${en.status === 'submitted' ? `<button type="button" class="btn-ghost" data-lb-entry-approve="${id}">Approve</button><button type="button" class="btn-danger" data-lb-entry-return="${id}">Return</button>` : ''}
+              <button type="button" class="btn-danger" data-lb-entry-delete="${id}">Delete</button>
+            </span>
+          </div>
+          ${en.taskDescription ? `<p>${escapeHtml(en.taskDescription)}</p>` : ''}
+          ${en.assessmentCriteria ? `<p><strong>Assessment criteria:</strong> ${escapeHtml(en.assessmentCriteria)}</p>` : ''}
+          <p>Mentor: ${escapeHtml(en.mentorName || '—')} ${en.mentorSigned ? '· signed ✓' : '· not signed'} &nbsp;|&nbsp; Learner ${en.learnerSigned ? 'signed ✓' : 'not signed'}${en.reviewedAt ? ` &nbsp;|&nbsp; Reviewed by ${escapeHtml(en.reviewedBy || 'assessor')}` : ''}</p>
+          ${en.status === 'returned' && en.reviewerNote ? `<p class="lb-review-note">Reviewer note: ${escapeHtml(en.reviewerNote)}</p>` : ''}
+        </div>`).join('')}
+    </div>`;
+  }).join('') || '<p class="cell-sub">No entries yet — add the first one below.</p>';
+
+  td.innerHTML = `
+    <div class="detail-panel">
+      <div class="detail-col" style="flex:1 1 100%;">
+        <label>Workplace placement</label>
+        <div class="lb-form">
+          <div><label>Workplace</label><input type="text" id="lb-pl-workplace-${r.id}" value="${escapeHtml(p.workplace || '')}" placeholder="Host employer / workplace"></div>
+          <div><label>Mentor</label><input type="text" id="lb-pl-mentor-${r.id}" value="${escapeHtml(p.mentorName || '')}" placeholder="Workplace mentor name"></div>
+          <div><label>Mentor contact</label><input type="text" id="lb-pl-mentor-contact-${r.id}" value="${escapeHtml(p.mentorContact || '')}" placeholder="Phone or email"></div>
+          <div><label>Placement start</label><input type="date" id="lb-pl-start-${r.id}" value="${escapeHtml(p.startDate || '')}"></div>
+          <div><label>Placement end</label><input type="date" id="lb-pl-end-${r.id}" value="${escapeHtml(p.endDate || '')}"></div>
+          <div><button type="button" class="detail-save" data-lb-save-placement="${r.id}" style="align-self:end;">Save placement</button></div>
+        </div>
+      </div>
+      <div class="detail-col" style="flex:1 1 100%;">
+        <label>Monthly logbook entries</label>
+        ${r.eligible ? `
+        <div class="lb-form">
+          <div><label>Date</label><input type="date" id="lb-en-date-${r.id}" value="${todayStr}"></div>
+          <div><label>Module code</label><input type="text" id="lb-en-code-${r.id}" placeholder="e.g. FIN101"></div>
+          <div><label>Module</label><input type="text" id="lb-en-module-${r.id}" list="lb-modules-${r.id}" placeholder="Module title"><datalist id="lb-modules-${r.id}">${moduleOptions}</datalist></div>
+          <div><label>Hours spent</label><input type="number" id="lb-en-hours-${r.id}" min="0" step="0.5" placeholder="0"></div>
+          <div class="lb-wide"><label>Task description (experience written by learner)</label><textarea id="lb-en-task-${r.id}" rows="2" placeholder="What the learner did at the workplace…"></textarea></div>
+          <div class="lb-wide"><label>Assessment criteria</label><input type="text" id="lb-en-criteria-${r.id}" placeholder="Criteria assessed against"></div>
+          <div><label>Mentor name</label><input type="text" id="lb-en-mentor-${r.id}" value="${escapeHtml(p.mentorName || '')}" placeholder="Mentor"></div>
+          <label class="lb-check"><input type="checkbox" id="lb-en-mentor-signed-${r.id}"> Mentor signed</label>
+          <label class="lb-check"><input type="checkbox" id="lb-en-learner-signed-${r.id}"> Learner signed</label>
+          <div><button type="button" class="detail-save" data-lb-add-entry="${r.id}" style="align-self:end;">Add entry</button></div>
+        </div>` : `
+        <p class="cell-sub">Still in class — ${r.monthsInClass} of ${LOGBOOK_WORKPLACE_MONTHS} months. Logbook entries open once they reach month ${LOGBOOK_WORKPLACE_MONTHS}, or as soon as a placement start date is saved above.</p>`}
+      </div>
+      <div class="detail-col" style="flex:1 1 100%;">
+        ${monthsHtml}
+      </div>
+    </div>`;
+  tr.appendChild(td);
+  return tr;
+}
+
+function wireLogbookDetailActions(tbody, rows){
+  const val = (id) => (document.getElementById(id)?.value || '').trim();
+  tbody.querySelectorAll('[data-lb-save-placement]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const id = btn.dataset.lbSavePlacement;
+      const row = rows.find(x => x.id === id);
+      if (!row) return;
+      const data = {
+        workplace: val(`lb-pl-workplace-${id}`),
+        mentorName: val(`lb-pl-mentor-${id}`),
+        mentorContact: val(`lb-pl-mentor-contact-${id}`),
+        startDate: val(`lb-pl-start-${id}`),
+        endDate: val(`lb-pl-end-${id}`),
+        updatedAt: Date.now()
+      };
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span>Saving…';
+      await withDataOverlay('Saving…', async () => {
+        if (row.placement) await update(ref(db, `lmis_logbook_placements/${id}`), data);
+        else await set(ref(db, `lmis_logbook_placements/${id}`), { ...data, createdAt: serverTimestamp() });
+      });
+    });
+  });
+  tbody.querySelectorAll('[data-lb-add-entry]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const id = btn.dataset.lbAddEntry;
+      const date = val(`lb-en-date-${id}`);
+      const taskDescription = val(`lb-en-task-${id}`);
+      if (!date || !taskDescription){ alert('Add a date and a task description.'); return; }
+      const hours = parseFloat(document.getElementById(`lb-en-hours-${id}`).value);
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span>Adding…';
+      await withDataOverlay('Adding…', async () => {
+        const entryRef = push(ref(db, 'lmis_logbook_entries'));
+        await set(entryRef, {
+          enrollmentId: id,
+          date,
+          moduleCode: val(`lb-en-code-${id}`),
+          module: val(`lb-en-module-${id}`),
+          taskDescription,
+          hoursSpent: Number.isFinite(hours) && hours > 0 ? hours : 0,
+          assessmentCriteria: val(`lb-en-criteria-${id}`),
+          mentorName: val(`lb-en-mentor-${id}`),
+          mentorSigned: document.getElementById(`lb-en-mentor-signed-${id}`).checked,
+          learnerSigned: document.getElementById(`lb-en-learner-signed-${id}`).checked,
+          status: 'draft',
+          createdAt: serverTimestamp()
+        });
+      });
+    });
+  });
+  const setMonthStatus = async (enrollmentId, monthKey, fromStatuses, status, note) => {
+    const updates = {};
+    Object.entries(cachedLogbookEntries).forEach(([entryId, en]) => {
+      if (en.enrollmentId === enrollmentId && logbookMonthKey(en.date) === monthKey && fromStatuses.includes(en.status)){
+        updates[`lmis_logbook_entries/${entryId}/status`] = status;
+        if (status !== 'draft'){
+          updates[`lmis_logbook_entries/${entryId}/reviewedAt`] = Date.now();
+          updates[`lmis_logbook_entries/${entryId}/reviewedBy`] = defaultReviewerName();
+        }
+        if (status === 'returned') updates[`lmis_logbook_entries/${entryId}/reviewerNote`] = note || '';
+        updates[`lmis_logbook_entries/${entryId}/updatedAt`] = Date.now();
+      }
+    });
+    if (!Object.keys(updates).length) return;
+    await withDataOverlay('Saving…', async () => { await update(ref(db), updates); });
+  };
+  tbody.querySelectorAll('[data-lb-submit-month]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const [enrollmentId, monthKey] = btn.dataset.lbSubmitMonth.split('|');
+      await setMonthStatus(enrollmentId, monthKey, ['draft'], 'submitted');
+    });
+  });
+  tbody.querySelectorAll('[data-lb-approve-month]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const [enrollmentId, monthKey] = btn.dataset.lbApproveMonth.split('|');
+      await setMonthStatus(enrollmentId, monthKey, ['submitted'], 'approved');
+    });
+  });
+  tbody.querySelectorAll('[data-lb-return-month]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const [enrollmentId, monthKey] = btn.dataset.lbReturnMonth.split('|');
+      const note = prompt('Reason for returning this month (shown to the learner):');
+      if (note === null) return;
+      await setMonthStatus(enrollmentId, monthKey, ['submitted'], 'returned', note);
+    });
+  });
+  tbody.querySelectorAll('[data-lb-entry-approve]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      await withDataOverlay('Saving…', async () => {
+        await update(ref(db, `lmis_logbook_entries/${btn.dataset.lbEntryApprove}`), {
+          status: 'approved', reviewedAt: Date.now(), reviewedBy: defaultReviewerName(), updatedAt: Date.now()
+        });
+      });
+    });
+  });
+  tbody.querySelectorAll('[data-lb-entry-return]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const note = prompt('Reason for returning this entry:');
+      if (note === null) return;
+      await withDataOverlay('Saving…', async () => {
+        await update(ref(db, `lmis_logbook_entries/${btn.dataset.lbEntryReturn}`), {
+          status: 'returned', reviewerNote: note, reviewedAt: Date.now(), reviewedBy: defaultReviewerName(), updatedAt: Date.now()
+        });
+      });
+    });
+  });
+  tbody.querySelectorAll('[data-lb-entry-delete]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      if (!confirm('Delete this logbook entry? This can\'t be undone.')) return;
+      await withDataOverlay('Deleting…', async () => {
+        await remove(ref(db, `lmis_logbook_entries/${btn.dataset.lbEntryDelete}`));
+      });
+    });
+  });
+}
+
+(function wireLogbooks(){
+  document.getElementById('logbook-search').addEventListener('input', renderLogbooksPage);
+  document.getElementById('filter-logbook-course').addEventListener('change', renderLogbooksPage);
+  document.getElementById('filter-logbook-phase').addEventListener('change', renderLogbooksPage);
+  document.getElementById('export-logbooks-btn').addEventListener('click', () => {
+    if (logbookExport.length <= 1){ alert('Nothing to export yet.'); return; }
+    downloadCsv('logbooks.csv', logbookExport);
+  });
+})();
 
 // ---------------- FINANCE ----------------
 // Inputs (the only numbers a person enters):
