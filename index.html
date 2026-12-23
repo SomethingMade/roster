@@ -756,6 +756,9 @@
   .simple-row .meta{font-size:12.5px;color:var(--text-soft);text-align:right;font-weight:500;
     background:var(--canvas);padding:5px 12px;border-radius:var(--pill);}
   .simple-list:empty{display:none;}
+  .row-actions{display:flex;gap:8px;flex-shrink:0;}
+  .row-actions .btn-ghost,.row-actions .btn-danger{padding:7px 13px;font-size:12.5px;}
+  .row-actions .btn-ghost{border-radius:var(--pill);}
 
   /* ---------- Modal ---------- */
   .modal-overlay{
@@ -1076,6 +1079,16 @@
     font:inherit;font-size:12.5px;color:var(--ink);background:var(--shell);
   }
   .alert-cfg input:focus{outline:none;border-color:var(--violet);}
+
+  /* ---------- Finance ---------- */
+  .fin-input{
+    padding:7px 10px;border:1.5px solid var(--line-strong);border-radius:8px;
+    background:#fff;color:var(--ink);font:inherit;font-size:13px;width:110px;box-sizing:border-box;
+  }
+  .fin-input:focus{outline:none;border-color:var(--violet);}
+  .fin-input.wide{width:135px;}
+  .fin-auto{font-family:var(--font-mono);font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap;}
+  .fin-setup-note{font-size:12.5px;color:var(--text-soft);margin:10px 2px 0;}
 
   /* ---------- POE sign-off ---------- */
   .poe-check-row .signoff-line{
@@ -1884,14 +1897,26 @@
     <!-- FINANCE: OVERVIEW -->
     <section class="page" id="page-finance-overview">
       <div class="page-head"><h1>Finance overview</h1></div>
-      <p class="sub" style="margin:-8px 0 16px;font-size:13px;color:var(--text-soft);">Each learner draws the monthly fee from their allocated amount. These metrics roll up every allocation in the roster.</p>
+      <p class="sub" style="margin:-8px 0 16px;font-size:13px;color:var(--text-soft);">Set each course's <strong>duration</strong> and the <strong>total allocated per learner</strong> — the system then works out the monthly amount and every learner's used, remaining and runway figures automatically.</p>
       <div class="alert-settings">
-        <span class="cell-sub">Monthly fee per learner:</span>
+        <span class="cell-sub">Default monthly amount (courses without their own setup):</span>
         <label class="alert-cfg">R <input type="number" id="cfg-monthly-fee" min="0" step="100" value="2500"></label>
         <button class="btn-ghost" id="finance-apply-cfg" type="button">Apply</button>
-        <span class="cell-sub">Months are billed from each learner's programme start date.</span>
+        <span class="cell-sub">Per month = total allocated ÷ duration, unless a per-month override is set.</span>
       </div>
-      <div class="report-kpis" id="finance-kpis"></div>
+      <div class="report-head">
+        <div class="section-label">Course finance setup</div>
+      </div>
+      <div class="table-card">
+        <table class="record-table">
+          <thead>
+            <tr><th>Course</th><th>Duration (months)</th><th>Total per learner (R)</th><th>Per-month override (R)</th><th>Per month</th><th>Learners</th><th>Allocated</th><th>Used</th><th>Remaining</th><th></th></tr>
+          </thead>
+          <tbody id="finance-setup-tbody"></tbody>
+        </table>
+      </div>
+      <p class="fin-setup-note">Learners on a course inherit these figures automatically. Override a single learner's total or duration from <strong>Learner finance</strong>. Months billed run from each learner's programme start date and stop at the course duration.</p>
+      <div class="report-kpis" id="finance-kpis" style="margin-top:22px;"></div>
       <div class="panel-grid">
         <div class="panel-card">
           <div class="section-label">Remaining balance by course</div>
@@ -1913,7 +1938,7 @@
           Export
         </button>
       </div>
-      <p class="sub" style="margin:-8px 0 16px;font-size:13px;color:var(--text-soft);">The monthly fee is drawn down from each learner's allocated amount. Click a row to set or adjust the allocation.</p>
+      <p class="sub" style="margin:-8px 0 16px;font-size:13px;color:var(--text-soft);">Monthly amounts are worked out automatically — total allocated ÷ course duration — and drawn down from each learner's allocated amount. Click a row to override a learner's total or duration.</p>
       <div class="toolbar">
         <div class="search-wrap">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
@@ -1933,7 +1958,7 @@
       <div class="table-card">
         <table class="record-table">
           <thead>
-            <tr><th>Learner</th><th>Course</th><th>Allocated</th><th>Monthly fee</th><th>Months billed</th><th>Used</th><th>Remaining</th><th>Status</th></tr>
+            <tr><th>Learner</th><th>Course</th><th>Duration</th><th>Allocated</th><th>Per month</th><th>Months billed</th><th>Used</th><th>Remaining</th><th>Status</th></tr>
           </thead>
           <tbody id="finance-tbody"></tbody>
         </table>
@@ -2182,15 +2207,18 @@
 
 <div class="modal-overlay" id="course-modal-overlay">
   <div class="modal">
-    <h2>Add a course</h2>
+    <h2 id="course-modal-title">Add a course</h2>
     <form id="course-form">
       <div class="field"><label>Course title</label><input type="text" id="course-title" required></div>
       <div class="field"><label>Facilitator</label><select id="course-facilitator" required></select></div>
       <div class="field"><label>Start date</label><input type="date" id="course-start"></div>
       <div class="field"><label>End date</label><input type="date" id="course-end"></div>
+      <div class="field"><label>Course duration (months)</label><input type="number" id="course-duration" min="1" step="1" placeholder="e.g. 12"><p style="margin:6px 0 0;font-size:12px;color:var(--text-soft);">Leave blank to work it out from the start and end dates. Used to split the learner allocation into monthly amounts.</p></div>
+      <div class="field"><label>Total amount allocated per learner (R)</label><input type="number" id="course-allocated" min="0" step="100" placeholder="e.g. 36000"></div>
+      <div class="field"><label>Monthly amount per learner (R, optional)</label><input type="number" id="course-monthly" min="0" step="50" placeholder="Auto: total ÷ duration"><p style="margin:6px 0 0;font-size:12px;color:var(--text-soft);">Only set this if you charge a fixed monthly amount instead of splitting the total evenly.</p></div>
       <div class="modal-actions">
         <button type="button" class="btn-ghost" data-close="course-modal-overlay">Cancel</button>
-        <button type="submit" class="btn-primary" style="width:auto;">Add course</button>
+        <button type="submit" class="btn-primary" id="course-submit-btn" style="width:auto;">Add course</button>
       </div>
     </form>
   </div>
@@ -2223,14 +2251,14 @@
 
 <div class="modal-overlay" id="facilitator-modal-overlay">
   <div class="modal">
-    <h2>Add a facilitator</h2>
+    <h2 id="facilitator-modal-title">Add a facilitator</h2>
     <form id="facilitator-form">
       <div class="field"><label>Full name</label><input type="text" id="facilitator-name" required></div>
       <div class="field"><label>Email</label><input type="email" id="facilitator-email"></div>
       <div class="field"><label>Phone</label><input type="text" id="facilitator-phone" placeholder="+27 ..."></div>
       <div class="modal-actions">
         <button type="button" class="btn-ghost" data-close="facilitator-modal-overlay">Cancel</button>
-        <button type="submit" class="btn-primary" style="width:auto;">Add facilitator</button>
+        <button type="submit" class="btn-primary" id="facilitator-submit-btn" style="width:auto;">Add facilitator</button>
       </div>
     </form>
   </div>
@@ -2465,7 +2493,8 @@ const storage = getStorage(app);
 
 // ---- node layout ----
 // lmis_facilitators/{id}     -> { name, email, phone, createdAt }
-// lmis_courses/{id}          -> { title, facilitatorId, startDate, endDate, createdAt }
+// lmis_courses/{id}          -> { title, facilitatorId, startDate, endDate, durationMonths?, allocatedAmountPerLearner?, monthlyFee?, createdAt }
+// lmis_enrollments/{id} finance overrides (optional): { allocatedAmount?, durationMonths? } — blank falls back to the course defaults
 // lmis_learners/{id}         -> { name, email, phone, createdAt }
 // lmis_enrollments/{id}      -> { learnerId, courseId, status, progressPct, lastActivityAt }
 // lmis_poe_items/{id}        -> { courseId, label, createdAt }
@@ -3633,8 +3662,14 @@ function renderCoursesPage(){
     row.dataset.id = id;
     row.innerHTML = `
       <div class="main"><div class="avatar-circle">${escapeHtml((c.title||'?').trim().charAt(0).toUpperCase())}</div><div class="main-text"><strong>${escapeHtml(c.title)}</strong><span>Facilitated by ${escapeHtml(facilitator.name)}</span></div></div>
-      <div class="meta">${learnerCount} learner${learnerCount===1?'':'s'}${c.startDate ? ' · from ' + c.startDate : ''}</div>`;
+      <div class="meta">${learnerCount} learner${learnerCount===1?'':'s'}${c.startDate ? ' · from ' + c.startDate : ''}${financePosInt(c.durationMonths) ? ' · ' + financePosInt(c.durationMonths) + ' mo' : ''}${financeMoney(c.allocatedAmountPerLearner) ? ' · R ' + Number(c.allocatedAmountPerLearner).toLocaleString('en-ZA') + ' / learner' : ''}</div>
+      <div class="row-actions">
+        <button type="button" class="btn-ghost" data-course-edit="${id}">Edit</button>
+        <button type="button" class="btn-danger" data-course-delete="${id}">Delete</button>
+      </div>`;
     row.addEventListener('click', () => openCourseDetail(id));
+    row.querySelector('[data-course-edit]').addEventListener('click', (ev) => { ev.stopPropagation(); openCourseForEdit(id); });
+    row.querySelector('[data-course-delete]').addEventListener('click', (ev) => { ev.stopPropagation(); deleteCourse(id); });
     listEl.appendChild(row);
   });
 }
@@ -3655,9 +3690,143 @@ function renderFacilitatorsPage(){
     row.className = 'simple-row';
     row.innerHTML = `
       <div class="main"><div class="avatar-circle">${escapeHtml((f.name||'?').trim().charAt(0).toUpperCase())}</div><div class="main-text"><strong>${escapeHtml(f.name)}</strong><span>${escapeHtml(f.email||f.phone||'')}</span></div></div>
-      <div class="meta">${courseCount} course${courseCount===1?'':'s'}</div>`;
+      <div class="meta">${courseCount} course${courseCount===1?'':'s'}</div>
+      <div class="row-actions">
+        <button type="button" class="btn-ghost" data-facilitator-edit="${id}">Edit</button>
+        <button type="button" class="btn-danger" data-facilitator-delete="${id}">Delete</button>
+      </div>`;
+    row.querySelector('[data-facilitator-edit]').addEventListener('click', () => openFacilitatorForEdit(id));
+    row.querySelector('[data-facilitator-delete]').addEventListener('click', () => deleteFacilitator(id));
     listEl.appendChild(row);
   });
+}
+
+// ---------------- COURSES / FACILITATORS: EDIT & DELETE ----------------
+let editingCourseId = null;
+let editingFacilitatorId = null;
+
+function openCourseForEdit(id){
+  const c = cachedCourses[id];
+  if (!c) return;
+  editingCourseId = id;
+  document.getElementById('course-modal-title').textContent = 'Edit course';
+  document.getElementById('course-submit-btn').textContent = 'Save changes';
+  const form = document.getElementById('course-form');
+  form.reset();
+  document.getElementById('course-title').value = c.title || '';
+  const sel = document.getElementById('course-facilitator');
+  sel.innerHTML = Object.entries(cachedFacilitators)
+    .map(([fid, f]) => `<option value="${fid}">${escapeHtml(f.name || 'Unnamed')}</option>`).join('')
+    || '<option value="">Add a facilitator first</option>';
+  sel.value = c.facilitatorId || '';
+  document.getElementById('course-start').value = c.startDate || '';
+  document.getElementById('course-end').value = c.endDate || '';
+  document.getElementById('course-duration').value = c.durationMonths || '';
+  document.getElementById('course-allocated').value = c.allocatedAmountPerLearner || '';
+  document.getElementById('course-monthly').value = c.monthlyFee || '';
+  openModal('course-modal-overlay');
+}
+
+function resetCourseForm(){
+  editingCourseId = null;
+  document.getElementById('course-modal-title').textContent = 'Add a course';
+  document.getElementById('course-submit-btn').textContent = 'Add course';
+  document.getElementById('course-form').reset();
+}
+
+function openFacilitatorForEdit(id){
+  const f = cachedFacilitators[id];
+  if (!f) return;
+  editingFacilitatorId = id;
+  document.getElementById('facilitator-modal-title').textContent = 'Edit facilitator';
+  document.getElementById('facilitator-submit-btn').textContent = 'Save changes';
+  const form = document.getElementById('facilitator-form');
+  form.reset();
+  document.getElementById('facilitator-name').value = f.name || '';
+  document.getElementById('facilitator-email').value = f.email || '';
+  document.getElementById('facilitator-phone').value = f.phone || '';
+  openModal('facilitator-modal-overlay');
+}
+
+function resetFacilitatorForm(){
+  editingFacilitatorId = null;
+  document.getElementById('facilitator-modal-title').textContent = 'Add a facilitator';
+  document.getElementById('facilitator-submit-btn').textContent = 'Add facilitator';
+  document.getElementById('facilitator-form').reset();
+}
+
+async function deleteCourse(id){
+  const c = cachedCourses[id];
+  if (!c) return;
+  const enrollmentIds = Object.entries(cachedEnrollments).filter(([, e]) => e.courseId === id).map(([eid]) => eid);
+  const moduleIds = Object.entries(cachedModules).filter(([, m]) => m.courseId === id).map(([mid]) => mid);
+  const topicIds = Object.entries(cachedTopics).filter(([, t]) => moduleIds.includes(t.moduleId)).map(([tid]) => tid);
+  const lessonIds = Object.entries(cachedLessons).filter(([, l]) => topicIds.includes(l.topicId)).map(([lid]) => lid);
+  const sessionIds = Object.entries(cachedSessions).filter(([, s]) => s.courseId === id || lessonIds.includes(s.lessonId)).map(([sid]) => sid);
+  const poeItemIds = Object.entries(cachedPoeItems).filter(([, p]) => p.courseId === id).map(([pid]) => pid);
+  const announcementIds = Object.entries(cachedAnnouncements).filter(([, a]) => a.courseId === id).map(([aid]) => aid);
+  const enquiryIds = Object.entries(cachedEnquiries).filter(([, q]) => q.courseId === id).map(([qid]) => qid);
+  const applicationIds = Object.entries(cachedApplications).filter(([, a]) => a.courseId === id).map(([aid]) => aid);
+  const materialIds = Object.entries(cachedLearningMaterials).filter(([, m]) => m.courseId === id).map(([mid]) => mid);
+  const bits = [];
+  if (enrollmentIds.length) bits.push(`${enrollmentIds.length} learner enrolment${enrollmentIds.length === 1 ? '' : 's'}`);
+  if (moduleIds.length) bits.push(`${moduleIds.length} module${moduleIds.length === 1 ? '' : 's'} (${topicIds.length} topics, ${lessonIds.length} lessons)`);
+  if (sessionIds.length) bits.push(`${sessionIds.length} session${sessionIds.length === 1 ? '' : 's'} and their attendance`);
+  if (poeItemIds.length) bits.push(`${poeItemIds.length} POE item${poeItemIds.length === 1 ? '' : 's'}`);
+  if (announcementIds.length) bits.push(`${announcementIds.length} announcement${announcementIds.length === 1 ? '' : 's'}`);
+  if (enquiryIds.length) bits.push(`${enquiryIds.length} enquir${enquiryIds.length === 1 ? 'y' : 'ies'}`);
+  if (applicationIds.length) bits.push(`${applicationIds.length} application${applicationIds.length === 1 ? '' : 's'}`);
+  if (materialIds.length) bits.push(`${materialIds.length} learning material${materialIds.length === 1 ? '' : 's'}`);
+  if (!confirm(`Permanently delete "${c.title || 'Untitled course'}"?${bits.length ? `\n\nThis also removes: ${bits.join(', ')}.` : ''} Learners enrolled only in this course are removed too. This can't be undone.`)) return;
+  const updates = {};
+  const enrolledLearnerIds = new Set();
+  enrollmentIds.forEach(eid => {
+    updates[`lmis_enrollments/${eid}`] = null;
+    updates[`lmis_poe_status/${eid}`] = null;
+    enrolledLearnerIds.add(cachedEnrollments[eid].learnerId);
+  });
+  enrolledLearnerIds.forEach(lid => {
+    if (!lid) return;
+    const stillEnrolled = Object.entries(cachedEnrollments).some(([eid, en]) => en.learnerId === lid && !enrollmentIds.includes(eid));
+    if (stillEnrolled) return;
+    updates[`lmis_learners/${lid}`] = null;
+    updates[`lmis_messages/${lid}`] = null;
+    Object.entries(cachedInterventions).forEach(([ivId, iv]) => { if (iv.learnerId === lid) updates[`lmis_interventions/${ivId}`] = null; });
+  });
+  moduleIds.forEach(mid => { updates[`lmis_modules/${mid}`] = null; });
+  topicIds.forEach(tid => { updates[`lmis_topics/${tid}`] = null; });
+  lessonIds.forEach(lid => { updates[`lmis_lessons/${lid}`] = null; });
+  sessionIds.forEach(sid => { updates[`lmis_sessions/${sid}`] = null; updates[`lmis_attendance/${sid}`] = null; });
+  poeItemIds.forEach(pid => { updates[`lmis_poe_items/${pid}`] = null; });
+  announcementIds.forEach(aid => { updates[`lmis_announcements/${aid}`] = null; });
+  enquiryIds.forEach(qid => { updates[`lmis_enquiries/${qid}`] = null; });
+  applicationIds.forEach(aid => { updates[`lmis_applications/${aid}`] = null; });
+  materialIds.forEach(mid => { updates[`lmis_learning_materials/${mid}`] = null; });
+  updates[`lmis_verifier_assignments/${id}`] = null;
+  updates[`lmis_sme_assignments/${id}`] = null;
+  updates[`lmis_course_materials/${id}`] = null;
+  updates[`lmis_courses/${id}`] = null;
+  try {
+    await withDataOverlay('Deleting…', async () => { await update(ref(db), updates); });
+  } catch (err){ console.error(err); alert('Could not delete: ' + (err.message || err)); }
+}
+
+async function deleteFacilitator(id){
+  const f = cachedFacilitators[id];
+  if (!f) return;
+  const courseIds = Object.entries(cachedCourses).filter(([, c]) => c.facilitatorId === id).map(([cid]) => cid);
+  const sessionIds = Object.entries(cachedSessions).filter(([, s]) => s.facilitatorId === id).map(([sid]) => sid);
+  const bits = [];
+  if (courseIds.length) bits.push(`${courseIds.length} course${courseIds.length === 1 ? '' : 's'} will be left unassigned`);
+  if (sessionIds.length) bits.push(`${sessionIds.length} session${sessionIds.length === 1 ? '' : 's'} will be left unassigned`);
+  if (!confirm(`Permanently delete ${f.name || 'this facilitator'}?${bits.length ? `\n\n${bits.join('; ')}.` : ''} This can't be undone.`)) return;
+  const updates = {};
+  courseIds.forEach(cid => { updates[`lmis_courses/${cid}/facilitatorId`] = ''; });
+  sessionIds.forEach(sid => { updates[`lmis_sessions/${sid}/facilitatorId`] = ''; });
+  updates[`lmis_facilitators/${id}`] = null;
+  try {
+    await withDataOverlay('Deleting…', async () => { await update(ref(db), updates); });
+  } catch (err){ console.error(err); alert('Could not delete: ' + (err.message || err)); }
 }
 
 // ---------------- VERIFIER ASSIGNMENTS PAGE ----------------
@@ -5320,8 +5489,8 @@ document.querySelectorAll('.modal-overlay').forEach(overlay => {
 
 document.getElementById('open-application-modal').addEventListener('click', () => openModal('application-modal-overlay'));
 document.getElementById('open-enroll-modal').addEventListener('click', () => openModal('enroll-modal-overlay'));
-document.getElementById('open-course-modal').addEventListener('click', () => openModal('course-modal-overlay'));
-document.getElementById('open-facilitator-modal').addEventListener('click', () => openModal('facilitator-modal-overlay'));
+document.getElementById('open-course-modal').addEventListener('click', () => { resetCourseForm(); openModal('course-modal-overlay'); });
+document.getElementById('open-facilitator-modal').addEventListener('click', () => { resetFacilitatorForm(); openModal('facilitator-modal-overlay'); });
 document.getElementById('open-verifier-modal').addEventListener('click', () => openModal('verifier-modal-overlay'));
 document.getElementById('open-sme-modal').addEventListener('click', () => openModal('sme-modal-overlay'));
 document.getElementById('open-poe-modal').addEventListener('click', () => openModal('poe-modal-overlay'));
@@ -5695,14 +5864,27 @@ document.getElementById('course-form').addEventListener('submit', async (e) => {
   const facilitatorId = document.getElementById('course-facilitator').value;
   const startDate = document.getElementById('course-start').value;
   const endDate = document.getElementById('course-end').value;
+  const durationMonths = parseInt(document.getElementById('course-duration').value, 10);
+  const allocatedAmountPerLearner = parseFloat(document.getElementById('course-allocated').value);
+  const monthlyFee = parseFloat(document.getElementById('course-monthly').value);
   if (!title || !facilitatorId) return;
+  const data = {
+    title, facilitatorId, startDate, endDate,
+    durationMonths: Number.isFinite(durationMonths) && durationMonths > 0 ? durationMonths : null,
+    allocatedAmountPerLearner: Number.isFinite(allocatedAmountPerLearner) && allocatedAmountPerLearner > 0 ? allocatedAmountPerLearner : null,
+    monthlyFee: Number.isFinite(monthlyFee) && monthlyFee > 0 ? monthlyFee : null
+  };
 
-  await submitWithSpinner(e.target, 'Adding…', async () => {
-    const courseRef = push(ref(db, 'lmis_courses'));
-    await set(courseRef, { title, facilitatorId, startDate, endDate, createdAt: serverTimestamp() });
+  await submitWithSpinner(e.target, editingCourseId ? 'Saving…' : 'Adding…', async () => {
+    if (editingCourseId){
+      await update(ref(db, `lmis_courses/${editingCourseId}`), data);
+    } else {
+      const courseRef = push(ref(db, 'lmis_courses'));
+      await set(courseRef, { ...data, createdAt: serverTimestamp() });
+    }
   });
 
-  e.target.reset();
+  resetCourseForm();
   closeModal('course-modal-overlay');
 });
 
@@ -5713,12 +5895,16 @@ document.getElementById('facilitator-form').addEventListener('submit', async (e)
   const phone = document.getElementById('facilitator-phone').value.trim();
   if (!name) return;
 
-  await submitWithSpinner(e.target, 'Adding…', async () => {
-    const facRef = push(ref(db, 'lmis_facilitators'));
-    await set(facRef, { name, email, phone, createdAt: serverTimestamp() });
+  await submitWithSpinner(e.target, editingFacilitatorId ? 'Saving…' : 'Adding…', async () => {
+    if (editingFacilitatorId){
+      await update(ref(db, `lmis_facilitators/${editingFacilitatorId}`), { name, email, phone });
+    } else {
+      const facRef = push(ref(db, 'lmis_facilitators'));
+      await set(facRef, { name, email, phone, createdAt: serverTimestamp() });
+    }
   });
 
-  e.target.reset();
+  resetFacilitatorForm();
   closeModal('facilitator-modal-overlay');
 });
 
@@ -6872,8 +7058,13 @@ document.getElementById('material-form').addEventListener('submit', async (e) =>
 });
 
 // ---------------- FINANCE ----------------
-// Each learner draws a monthly fee (default R 2 500) from their allocated
-// amount, billed per calendar month from their programme start date.
+// Inputs (the only numbers a person enters):
+//   • course duration (months) + total allocated per learner — Finance > Overview,
+//     or the Add course form. A learner's own total/duration override, set from
+//     Learner finance, wins over the course defaults.
+// Everything else is derived here: per month = total ÷ duration (unless a
+// per-month override is set), months billed from the programme start date
+// (capped at the duration), used / remaining / % used / runway / status.
 function financeCfg(){
   let cfg = { monthlyFee: 2500 };
   try {
@@ -6886,9 +7077,47 @@ function saveFinanceCfg(cfg){
   try { localStorage.setItem('roster_finance_cfg', JSON.stringify(cfg)); } catch (err) {}
 }
 function fmtRand(v){ return 'R ' + Number(v || 0).toLocaleString('en-ZA'); }
+function fmtRand2(v){
+  const n = Number(v || 0);
+  return Number.isInteger(n) ? fmtRand(n)
+    : 'R ' + n.toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
 function fmtRandShort(v){
   const n = Number(v || 0);
   return n >= 1000 ? 'R ' + Math.round(n / 1000) + 'k' : fmtRand(n);
+}
+function financePosInt(v){
+  const n = parseInt(v, 10);
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+function financeMoney(v){
+  const n = Number(v);
+  return Number.isFinite(n) && n > 0 ? n : 0;
+}
+// Course duration in months: the explicit value wins, otherwise it is worked
+// out inclusively from the course's start and end dates.
+function courseDurationMonths(course){
+  if (!course) return null;
+  const explicit = financePosInt(course.durationMonths);
+  if (explicit) return explicit;
+  if (course.startDate && course.endDate){
+    const s = new Date(course.startDate + 'T00:00:00');
+    const e = new Date(course.endDate + 'T00:00:00');
+    if (!isNaN(s) && !isNaN(e) && e >= s)
+      return (e.getFullYear() - s.getFullYear()) * 12 + (e.getMonth() - s.getMonth()) + 1;
+  }
+  return null;
+}
+// Per-month amount for a course, before any learner override: override, else
+// total ÷ duration, else the global default.
+function courseMonthlyFee(course){
+  if (!course) return financeCfg().monthlyFee;
+  const override = financeMoney(course.monthlyFee);
+  if (override) return override;
+  const allocated = financeMoney(course.allocatedAmountPerLearner);
+  const duration = courseDurationMonths(course);
+  if (allocated && duration) return Math.round((allocated / duration) * 100) / 100;
+  return financeCfg().monthlyFee;
 }
 function financeMonthsBilled(startDate){
   if (!startDate) return 1;
@@ -6899,16 +7128,36 @@ function financeMonthsBilled(startDate){
   return months > 0 ? months : 0;
 }
 function learnerFinance(e, learner, course){
-  const fee = financeCfg().monthlyFee;
-  const allocated = Math.max(0, Number((learner || {}).allocatedAmount || 0));
-  const startDate = (learner && learner.startDate) || (course && course.startDate) || null;
-  const months = financeMonthsBilled(startDate);
-  const accrual = months * fee;
+  e = e || {}; learner = learner || {}; course = course || {};
+  const startDate = learner.startDate || e.startDate || course.startDate || null;
+  // Per-learner overrides (lmis_enrollments) win; blank means "use the course".
+  const duration = financePosInt(e.durationMonths) || courseDurationMonths(course);
+  const allocated = e.allocatedAmount !== undefined && e.allocatedAmount !== null
+    ? Math.max(0, Number(e.allocatedAmount) || 0)
+    : (course.allocatedAmountPerLearner !== undefined && course.allocatedAmountPerLearner !== null
+        ? Math.max(0, Number(course.allocatedAmountPerLearner) || 0)
+        : Math.max(0, Number(learner.allocatedAmount) || 0));
+  // Monthly amount: fixed per-month override, else total ÷ duration, else default.
+  const monthly = (financeMoney(course.monthlyFee)
+    || (allocated && duration ? Math.round((allocated / duration) * 100) / 100 : financeCfg().monthlyFee));
+  const billedRaw = financeMonthsBilled(startDate);
+  const months = duration ? Math.min(billedRaw, duration) : billedRaw;
+  const monthsRemaining = duration ? Math.max(0, duration - months) : null;
+  const accrual = months * monthly;
   const used = allocated ? Math.min(allocated, accrual) : 0;
   const remaining = allocated - used;
-  const status = !allocated ? 'unallocated' : remaining <= 0 ? 'depleted' : (fee > 0 && remaining < fee * 2) ? 'low' : 'healthy';
-  const runway = fee > 0 ? Math.floor(remaining / fee) : 0;
-  return { fee, allocated, months, accrual, used, remaining, status, runway, startDate };
+  const pctUsed = allocated ? Math.round((used / allocated) * 100) : 0;
+  const status = !allocated ? 'unallocated'
+    : remaining <= 0 ? 'depleted'
+    : (monthly > 0 && remaining < monthly * 2) ? 'low' : 'healthy';
+  let runway = monthly > 0 ? Math.floor(remaining / monthly) : 0;
+  if (monthsRemaining !== null) runway = Math.min(runway, monthsRemaining);
+  return {
+    fee: monthly, allocated, duration, months, monthsRemaining,
+    accrual, used, remaining, pctUsed, status, runway, startDate,
+    overridden: e.allocatedAmount !== undefined && e.allocatedAmount !== null
+      || e.durationMonths !== undefined && e.durationMonths !== null
+  };
 }
 const FINANCE_STATUS_META = {
   healthy: { label:'Healthy', pill:'active' },
@@ -6929,23 +7178,30 @@ function renderFinanceOverviewPage(){
   if (!kpisEl) return;
   const barsEl = document.getElementById('finance-course-bars');
   const attEl = document.getElementById('finance-attention');
+  const setupEl = document.getElementById('finance-setup-tbody');
 
   if (!allDataLoaded()){
-    kpisEl.innerHTML = [1,2,3,4,5,6].map(() => `<div class="rk-card">${skel('52px','23px')}<div style="margin-top:6px;">${skel('84px','11px')}</div></div>`).join('');
+    if (setupEl) setupEl.innerHTML = [1,2].map(() => `<tr>${[1,2,3,4,5,6,7,8,9,10].map(() => `<td>${skel('60px','14px')}</td>`).join('')}</tr>`).join('');
+    kpisEl.innerHTML = [1,2,3,4,5,6,7].map(() => `<div class="rk-card">${skel('52px','23px')}<div style="margin-top:6px;">${skel('84px','11px')}</div></div>`).join('');
     barsEl.innerHTML = [1,2,3].map(() => `<div class="bar-row"><div class="name">${skel('88px','13px')}</div><div class="track">${skel('100%','7px')}</div><div class="count">${skel('34px','12px')}</div></div>`).join('');
     attEl.innerHTML = [1,2,3].map(() => `<div class="mini-row"><div class="mini-main">${skel('160px','13px')}</div><div class="when">${skel('52px','12px')}</div></div>`).join('');
     return;
   }
 
   const rows = financeRows();
-  const fee = financeCfg().monthlyFee;
   const totalAllocated = rows.reduce((s, r) => s + r.fin.allocated, 0);
   const totalUsed = rows.reduce((s, r) => s + r.fin.used, 0);
   const totalRemaining = totalAllocated - totalUsed;
-  const activeCount = rows.filter(r => r.e.status === 'active' || r.e.status === 'at-risk').length;
-  const monthlyBurn = activeCount * fee;
+  // Monthly burn uses each active learner's own derived monthly amount.
+  const monthlyBurn = rows.filter(r => r.e.status === 'active' || r.e.status === 'at-risk')
+    .reduce((s, r) => s + r.fin.fee, 0);
   const runwayMonths = monthlyBurn > 0 ? Math.floor(totalRemaining / monthlyBurn) : null;
   const avgAlloc = rows.length ? Math.round(totalAllocated / rows.length) : 0;
+  const courseIds = Object.keys(cachedCourses);
+  const coursesSetUp = courseIds.filter(cid => {
+    const c = cachedCourses[cid] || {};
+    return courseDurationMonths(c) && financeMoney(c.allocatedAmountPerLearner);
+  }).length;
 
   kpisEl.innerHTML = [
     [fmtRand(totalAllocated), 'Total allocated'],
@@ -6954,11 +7210,67 @@ function renderFinanceOverviewPage(){
     [fmtRand(monthlyBurn), 'Monthly burn (active)'],
     [fmtRand(avgAlloc), 'Average allocation'],
     [runwayMonths === null ? '—' : runwayMonths + ' mo', 'Balance runway'],
+    [courseIds.length ? coursesSetUp + ' of ' + courseIds.length : '—', 'Courses with finance setup'],
   ].map(([v, l]) => `<div class="rk-card"><div class="rk-v">${escapeHtml(v)}</div><div class="rk-l">${l}</div></div>`).join('');
+
+  // ----- Course finance setup: duration + total per learner (the only inputs) -----
+  // Don't clobber inputs mid-edit when a background listener re-renders.
+  const setupActive = setupEl && setupEl.contains(document.activeElement);
+  if (setupEl && !setupActive){
+    setupEl.innerHTML = '';
+    if (!courseIds.length){
+      setupEl.innerHTML = `<tr><td colspan="10" class="cell-sub">No courses yet — add a course first.</td></tr>`;
+    }
+    courseIds.forEach(cid => {
+      const c = cachedCourses[cid] || {};
+      const crows = rows.filter(r => r.e.courseId === cid);
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><div class="cell-name">${escapeHtml(c.title || 'Untitled course')}</div></td>
+        <td><input type="number" class="fin-input" id="fin-cdur-${cid}" min="1" step="1" value="${financePosInt(c.durationMonths) || ''}" placeholder="—"></td>
+        <td><input type="number" class="fin-input wide" id="fin-calloc-${cid}" min="0" step="100" value="${financeMoney(c.allocatedAmountPerLearner) || ''}" placeholder="—"></td>
+        <td><input type="number" class="fin-input" id="fin-cfee-${cid}" min="0" step="50" value="${financeMoney(c.monthlyFee) || ''}" placeholder="—"></td>
+        <td class="fin-auto" id="fin-calc-${cid}">${escapeHtml(fmtRand2(courseMonthlyFee(c)))}</td>
+        <td>${crows.length}</td>
+        <td>${escapeHtml(fmtRand(crows.reduce((s, r) => s + r.fin.allocated, 0)))}</td>
+        <td>${escapeHtml(fmtRand(crows.reduce((s, r) => s + r.fin.used, 0)))}</td>
+        <td><strong>${escapeHtml(fmtRand(crows.reduce((s, r) => s + r.fin.remaining, 0)))}</strong></td>
+        <td><button type="button" class="btn-ghost" id="fin-csave-${cid}" data-id="${cid}">Save</button></td>`;
+      setupEl.appendChild(tr);
+    });
+    // Live preview of the derived monthly amount while editing.
+    setupEl.querySelectorAll('[id^="fin-cdur-"],[id^="fin-calloc-"],[id^="fin-cfee-"]').forEach(input => {
+      input.addEventListener('input', () => {
+        const cid = input.id.replace(/^fin-c(?:dur|alloc|fee)-/, '');
+        const dur = financePosInt(document.getElementById(`fin-cdur-${cid}`)?.value);
+        const alloc = financeMoney(document.getElementById(`fin-calloc-${cid}`)?.value);
+        const override = financeMoney(document.getElementById(`fin-cfee-${cid}`)?.value);
+        const calc = document.getElementById(`fin-calc-${cid}`);
+        if (calc) calc.textContent = fmtRand2(override || (alloc && dur ? Math.round((alloc / dur) * 100) / 100 : financeCfg().monthlyFee));
+      });
+    });
+    setupEl.querySelectorAll('[id^="fin-csave-"]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const cid = btn.dataset.id;
+        const num = (id) => {
+          const v = parseFloat(document.getElementById(id)?.value);
+          return Number.isFinite(v) && v > 0 ? v : null;
+        };
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span>Saving…';
+        await withDataOverlay('Saving…', async () => {
+          await update(ref(db, `lmis_courses/${cid}`), {
+            durationMonths: num(`fin-cdur-${cid}`),
+            allocatedAmountPerLearner: num(`fin-calloc-${cid}`),
+            monthlyFee: num(`fin-cfee-${cid}`)
+          });
+        });
+      });
+    });
+  }
 
   // remaining balance by course
   barsEl.innerHTML = '';
-  const courseIds = Object.keys(cachedCourses);
   const perCourse = courseIds.map(cid => {
     const crows = rows.filter(r => r.e.courseId === cid);
     return {
@@ -6978,11 +7290,24 @@ function renderFinanceOverviewPage(){
   });
   if (!courseIds.length) barsEl.innerHTML = `<div class="empty-state">No courses yet.</div>`;
 
-  // funding attention
+  // funding attention: courses missing setup first, then learners in trouble
   attEl.innerHTML = '';
+  const missingSetup = courseIds
+    .filter(cid => !courseDurationMonths(cachedCourses[cid]) || !financeMoney((cachedCourses[cid] || {}).allocatedAmountPerLearner))
+    .map(cid => ({ cid, c: cachedCourses[cid] || {} }));
+  missingSetup.forEach(({ c }) => {
+    const row = document.createElement('div');
+    row.className = 'mini-row';
+    const missing = [!courseDurationMonths(c) ? 'duration' : '', !financeMoney(c.allocatedAmountPerLearner) ? 'total per learner' : ''].filter(Boolean).join(' and ');
+    row.innerHTML = `
+      <div class="mini-main"><strong>${escapeHtml(c.title || 'Untitled course')}</strong>
+      <span>Finance setup incomplete — no ${escapeHtml(missing)}</span></div>
+      <span class="pill withdrawn">Needs setup</span>`;
+    attEl.appendChild(row);
+  });
   const needs = rows.filter(r => r.fin.status !== 'healthy')
     .sort((a, b) => a.fin.remaining - b.fin.remaining)
-    .slice(0, 6);
+    .slice(0, Math.max(0, 6 - missingSetup.length));
   needs.forEach(r => {
     const meta = FINANCE_STATUS_META[r.fin.status] || FINANCE_STATUS_META.unallocated;
     const row = document.createElement('div');
@@ -6996,7 +7321,7 @@ function renderFinanceOverviewPage(){
     row.addEventListener('click', () => jumpToLearner(r.learner.name || ''));
     attEl.appendChild(row);
   });
-  if (!needs.length) attEl.innerHTML = `<div class="empty-state">
+  if (!needs.length && !missingSetup.length) attEl.innerHTML = `<div class="empty-state">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.3 2.3 4.8-5"/></svg>
     Every learner is comfortably funded.</div>`;
 }
@@ -7023,11 +7348,14 @@ function renderFinanceLearnersPage(){
     emptyEl.style.display = 'none';
     summaryEl.textContent = '';
     tbody.innerHTML = [1,2,3].map(() => `
-      <tr><td>${skel('120px','14px')}</td><td>${skel('100px','14px')}</td><td>${skel('64px','14px')}</td>
-      <td>${skel('52px','14px')}</td><td>${skel('42px','14px')}</td><td>${skel('64px','14px')}</td>
-      <td>${skel('64px','14px')}</td><td>${skel('58px','20px')}</td></tr>`).join('');
+      <tr><td>${skel('120px','14px')}</td><td>${skel('100px','14px')}</td><td>${skel('42px','14px')}</td>
+      <td>${skel('64px','14px')}</td><td>${skel('52px','14px')}</td><td>${skel('42px','14px')}</td>
+      <td>${skel('64px','14px')}</td><td>${skel('64px','14px')}</td><td>${skel('58px','20px')}</td></tr>`).join('');
     return;
   }
+
+  // Don't clobber the open editor when a background listener re-renders.
+  if (tbody.contains(document.activeElement) && document.activeElement.id.startsWith('fin-')) return;
 
   let rows = financeRows();
   if (cFilter) rows = rows.filter(r => r.e.courseId === cFilter);
@@ -7036,7 +7364,7 @@ function renderFinanceLearnersPage(){
   rows.sort((a, b) => (a.learner.name || '').toLowerCase().localeCompare((b.learner.name || '').toLowerCase()));
 
   summaryEl.textContent = rows.length ? `${rows.length} learner${rows.length === 1 ? '' : 's'}` : '';
-  financeExport = [['Learner','Email','Course','Allocated','Monthly fee','Months billed','Accrued','Used','Remaining','Runway months','Status']];
+  financeExport = [['Learner','Email','Course','Duration (months)','Allocated','Per month','Months billed','Months remaining','Used','Remaining','% used','Runway months','Status']];
 
   tbody.innerHTML = '';
   if (!rows.length){
@@ -7052,18 +7380,20 @@ function renderFinanceLearnersPage(){
     const meta = FINANCE_STATUS_META[r.fin.status] || FINANCE_STATUS_META.unallocated;
     financeExport.push([
       r.learner.name || '', r.learner.email || '', r.course.title || '',
-      r.fin.allocated, r.fin.fee, r.fin.months, r.fin.accrual,
-      r.fin.used, r.fin.remaining, r.fin.runway, meta.label
+      r.fin.duration || '', r.fin.allocated, r.fin.fee, r.fin.months,
+      r.fin.monthsRemaining === null ? '' : r.fin.monthsRemaining,
+      r.fin.used, r.fin.remaining, r.fin.pctUsed, r.fin.runway, meta.label
     ]);
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td><div class="cell-name">${escapeHtml(r.learner.name || 'Unknown learner')}</div><div class="cell-sub">${escapeHtml(r.learner.email || '')}</div></td>
       <td>${escapeHtml(r.course.title || 'Unknown course')}</td>
+      <td>${r.fin.duration ? r.fin.duration + ' mo' : '<span class="cell-sub">—</span>'}</td>
       <td>${r.fin.allocated ? escapeHtml(fmtRand(r.fin.allocated)) : '<span class="cell-sub">—</span>'}</td>
-      <td><span class="cell-sub">${escapeHtml(fmtRand(r.fin.fee))}</span></td>
-      <td>${r.fin.months}</td>
+      <td><span class="cell-sub">${escapeHtml(fmtRand2(r.fin.fee))}</span></td>
+      <td>${r.fin.months}${r.fin.duration ? `<div class="cell-sub">of ${r.fin.duration} mo</div>` : ''}</td>
       <td>${escapeHtml(fmtRand(r.fin.used))}</td>
-      <td><strong>${escapeHtml(fmtRand(r.fin.remaining))}</strong></td>
+      <td><strong>${escapeHtml(fmtRand(r.fin.remaining))}</strong><div class="cell-sub">${r.fin.pctUsed}% used</div></td>
       <td><span class="pill ${meta.pill}">${meta.label}</span></td>`;
     tr.addEventListener('click', () => {
       expandedFinanceId = expandedFinanceId === r.id ? null : r.id;
@@ -7077,12 +7407,18 @@ function renderFinanceLearnersPage(){
     btn.addEventListener('click', async () => {
       const id = btn.dataset.id;
       const row = rows.find(x => x.id === id);
-      if (!row || !row.e.learnerId) return;
-      const val = Math.max(0, Number(document.getElementById(`fin-alloc-${id}`).value) || 0);
+      if (!row) return;
+      const readNum = (elId) => {
+        const v = parseFloat(document.getElementById(elId)?.value);
+        return Number.isFinite(v) && v > 0 ? v : null; // blank clears the override → course default
+      };
       btn.disabled = true;
       btn.innerHTML = '<span class="spinner"></span>Saving…';
       await withDataOverlay('Saving…', async () => {
-        await update(ref(db, `lmis_learners/${row.e.learnerId}`), { allocatedAmount: val });
+        await update(ref(db, `lmis_enrollments/${id}`), {
+          allocatedAmount: readNum(`fin-alloc-${id}`),
+          durationMonths: readNum(`fin-dur-${id}`)
+        });
       });
     });
   });
@@ -7092,21 +7428,31 @@ function buildFinanceDetailRow(r){
   const tr = document.createElement('tr');
   tr.className = 'detail-row';
   const td = document.createElement('td');
-  td.colSpan = 8;
+  td.colSpan = 9;
   const started = r.fin.startDate ? formatCourseDate(r.fin.startDate) : '—';
+  const courseDur = courseDurationMonths(r.course);
+  const courseAlloc = financeMoney(r.course.allocatedAmountPerLearner);
+  const hint = (v, unit) => v ? `Course default: ${escapeHtml(fmtRand(v))}${unit}` : 'No course default set';
   td.innerHTML = `
     <div class="detail-panel">
       <div class="detail-col">
-        <label>Allocated amount (R)</label>
-        <input type="number" id="fin-alloc-${r.id}" min="0" step="100" value="${r.fin.allocated}">
+        <label>Total allocated for this learner (R)</label>
+        <input type="number" class="fin-input wide" id="fin-alloc-${r.id}" min="0" step="100" value="${r.e.allocatedAmount !== undefined && r.e.allocatedAmount !== null ? r.e.allocatedAmount : ''}" placeholder="${courseAlloc ? fmtRand(courseAlloc) : '—'}">
+        <div class="cell-sub">${r.e.allocatedAmount !== undefined && r.e.allocatedAmount !== null ? 'Learner override in use' : hint(courseAlloc, '') + ' — blank uses it'}</div>
+      </div>
+      <div class="detail-col">
+        <label>Duration for this learner (months)</label>
+        <input type="number" class="fin-input" id="fin-dur-${r.id}" min="1" step="1" value="${r.e.durationMonths || ''}" placeholder="${courseDur || '—'}">
+        <div class="cell-sub">${r.e.durationMonths ? 'Learner override in use' : (courseDur ? `Course default: ${courseDur} mo — blank uses it` : 'No course duration set')}</div>
+      </div>
+      <div class="detail-col">
+        <label>Worked out automatically</label>
+        <div class="cell-sub">${escapeHtml(fmtRand2(r.fin.fee))}/month · ${r.fin.months} of ${r.fin.duration || '—'} mo billed · ${r.fin.monthsRemaining === null ? '—' : r.fin.monthsRemaining + ' mo'} remaining</div>
+        <div class="cell-sub">${escapeHtml(fmtRand(r.fin.used))} used (${r.fin.pctUsed}%) · ${escapeHtml(fmtRand(r.fin.remaining))} remaining · ${r.fin.runway} mo runway</div>
       </div>
       <div class="detail-col">
         <label>Programme started</label>
         <div class="cell-sub">${escapeHtml(started)}</div>
-      </div>
-      <div class="detail-col">
-        <label>Runway</label>
-        <div class="cell-sub">${r.fin.runway} month${r.fin.runway === 1 ? '' : 's'} at ${escapeHtml(fmtRand(r.fin.fee))}/month</div>
       </div>
       <button class="detail-save" id="fin-save-${r.id}" data-id="${r.id}">Save allocation</button>
     </div>`;
