@@ -1096,6 +1096,55 @@
   .signoff-fields input:focus{outline:none;border-color:var(--violet);}
 
 
+  /* ---------- Learning materials ---------- */
+  .materials-grid{
+    display:grid;grid-template-columns:repeat(auto-fill, minmax(230px, 1fr));
+    gap:16px;
+  }
+  .material-card{
+    background:var(--shell);border:1px solid var(--line);border-radius:16px;
+    overflow:hidden;cursor:pointer;display:flex;flex-direction:column;
+    transition:border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+  }
+  .material-card:hover{
+    border-color:var(--violet);transform:translateY(-2px);
+    box-shadow:0 10px 24px rgba(38,34,27,0.08);
+  }
+  .material-thumb{
+    height:130px;background:var(--canvas);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--ink-faint);position:relative;overflow:hidden;
+  }
+  .material-thumb img{width:100%;height:100%;object-fit:cover;}
+  .material-thumb svg{width:38px;height:38px;}
+  .material-thumb .pill{position:absolute;top:9px;left:9px;box-shadow:0 2px 8px rgba(38,34,27,0.12);}
+  .material-card-body{padding:12px 14px;display:flex;flex-direction:column;gap:4px;flex:1;}
+  .material-card-body strong{font-size:13.5px;line-height:1.35;}
+  .material-card-body .sub{
+    font-size:11.5px;color:var(--text-soft);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .material-card-foot{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:8px 10px 8px 14px;border-top:1px solid var(--line);
+  }
+  .material-card-foot .sub{font-size:11px;}
+  .pill.video{background:var(--violet-tint);color:var(--violet-deep);}
+  .pill.document{background:var(--amber-tint);color:var(--amber);}
+  .pill.image{background:var(--teal-tint);color:var(--teal);}
+  .material-preview-media{
+    display:flex;align-items:center;justify-content:center;
+    background:var(--canvas);border:1px solid var(--line);border-radius:14px;
+    padding:12px;min-height:240px;overflow:hidden;
+  }
+  .material-preview-media img,
+  .material-preview-media video{max-width:100%;max-height:52vh;border-radius:8px;background:#000;}
+  .material-preview-media img{background:transparent;}
+  .material-preview-doc{
+    text-align:center;color:var(--text-soft);font-size:13px;
+    display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px;
+  }
+  .material-preview-doc svg{width:52px;height:52px;color:var(--ink-faint);}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
@@ -1204,6 +1253,10 @@
     <div class="nav-item" data-page="poe" title="POE">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 4.5h6a1 1 0 0 1 1 1V6h1.5A1.5 1.5 0 0 1 19 7.5v12A1.5 1.5 0 0 1 17.5 21h-11A1.5 1.5 0 0 1 5 19.5v-12A1.5 1.5 0 0 1 6.5 6H8v-.5a1 1 0 0 1 1-1Z"/><path d="M9 12.5l2 2 4-4"/></svg>
       <span class="nav-label">POE</span>
+    </div>
+    <div class="nav-item" data-page="materials" title="Learning Materials">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
+      <span class="nav-label">Materials</span>
     </div>
     <div class="nav-item" data-page="facilitators" title="Facilitators">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>
@@ -1478,6 +1531,38 @@
       <div class="empty-state" id="poe-empty" style="display:none;">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 4.5h6a1 1 0 0 1 1 1V6h1.5A1.5 1.5 0 0 1 19 7.5v12A1.5 1.5 0 0 1 17.5 21h-11A1.5 1.5 0 0 1 5 19.5v-12A1.5 1.5 0 0 1 6.5 6H8v-.5a1 1 0 0 1 1-1Z"/><path d="M9 12.5l2 2 4-4"/></svg>
         <span id="poe-empty-text">Add a course and enroll a learner first.</span>
+      </div>
+    </section>
+
+    <!-- LEARNING MATERIALS -->
+    <section class="page" id="page-materials">
+      <div class="page-head">
+        <h1>Learning Materials</h1>
+        <button class="btn-add" id="open-material-modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          Add material
+        </button>
+      </div>
+      <p class="sub" style="margin:-8px 0 16px;font-size:13px;color:var(--text-soft);">Upload videos, documents and images for learners. Materials marked available here will be shown to learners on their portal.</p>
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input type="text" id="material-search" placeholder="Search materials…">
+        </div>
+        <select id="filter-material-course"><option value="">All courses</option></select>
+        <select id="filter-material-kind">
+          <option value="">All types</option>
+          <option value="video">Videos</option>
+          <option value="document">Documents</option>
+          <option value="image">Images</option>
+        </select>
+        <div class="fill-space"></div>
+        <span class="cell-sub" id="materials-summary"></span>
+      </div>
+      <div class="materials-grid" id="materials-grid"></div>
+      <div class="empty-state" id="materials-empty" style="display:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
+        <span id="materials-empty-text">No learning materials yet — upload the first one.</span>
       </div>
     </section>
 
@@ -1908,6 +1993,56 @@
  </div>
 </div>
 
+<!-- ============ LEARNING MATERIAL MODALS ============ -->
+<div class="modal-overlay" id="material-modal-overlay">
+  <div class="modal">
+    <h2 id="material-modal-title">Add learning material</h2>
+    <form id="material-form">
+      <div class="field"><label>Title</label><input type="text" id="material-title" placeholder="Defaults to the file name"></div>
+      <div class="field"><label>Type</label>
+        <select id="material-kind">
+          <option value="video">Video</option>
+          <option value="document">Document</option>
+          <option value="image">Image</option>
+        </select>
+      </div>
+      <div class="field"><label>Course</label><select id="material-course" required></select></div>
+      <div class="field"><label>Lesson (optional)</label><select id="material-lesson"></select></div>
+      <div class="field"><label>Description</label><textarea id="material-description" rows="2" placeholder="What is this material for?"></textarea></div>
+      <div class="field">
+        <label style="flex-direction:row;align-items:center;gap:8px;">
+          <input type="checkbox" id="material-visible" checked style="width:15px;height:15px;accent-color:var(--violet);">
+          Available to learners on the portal
+        </label>
+      </div>
+      <div class="field"><label>File</label>
+        <input type="file" id="material-file" accept="video/*,image/*,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.csv" required>
+        <span class="cell-sub" id="material-file-hint" style="margin-top:6px;">Videos, documents (PDF, Word, Excel…) or images.</span>
+      </div>
+      <div id="material-upload-progress" class="upload-progress" style="display:none;">
+        <div class="upload-progress-track"><div class="upload-progress-fill" id="material-upload-progress-fill"></div></div>
+        <span id="material-upload-progress-label">Uploading…</span>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" data-close="material-modal-overlay">Cancel</button>
+        <button type="submit" class="btn-primary" id="material-submit-btn" style="width:auto;">Add material</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="material-preview-overlay">
+  <div class="modal" style="max-width:760px;">
+    <h2 id="material-preview-title">Material</h2>
+    <p class="cell-sub" id="material-preview-meta" style="margin:-6px 0 14px;"></p>
+    <div class="material-preview-media" id="material-preview-body"></div>
+    <div class="modal-actions">
+      <a class="btn-ghost" id="material-preview-open" href="#" target="_blank" rel="noopener" style="text-decoration:none;">Open in new tab</a>
+      <button type="button" class="btn-primary" data-close="material-preview-overlay" style="width:auto;">Close</button>
+    </div>
+  </div>
+</div>
+
 <!-- ============ GLOBAL SEARCH ============ -->
 <div class="modal-overlay" id="global-search-overlay" style="align-items:flex-start;">
   <div class="gs-panel">
@@ -2271,7 +2406,8 @@ const storage = getStorage(app);
 // lmis_smes/{id}              -> { name, email, phone, createdAt }
 // lmis_sme_assignments/{courseId} -> { smeId, assignedAt }
 // lmis_alerts/{key}          -> { type, severity, message, status, createdAt, resolvedAt, resolvedBy }
-// Storage layout: course_materials/{courseId}/{materialId}_{filename}
+// lmis_learning_materials/{id} -> { title, description, kind, courseId, lessonId, visibleToLearners, fileName, url, path, size, contentType, uploadedAt }
+// Storage layout: course_materials/{courseId}/{materialId}_{filename} · learning_materials/{materialId}_{filename}
 
 let cachedSmes = {};
 let cachedSmeAssignments = {};
@@ -2294,13 +2430,14 @@ let cachedApplications = {};
 let cachedAnnouncements = {};
 let cachedMessages = {};
 let cachedAlerts = {};
+let cachedLearningMaterials = {};
 let expandedEnrollmentId = null;
 const selectedEnrollmentIds = new Set();
 let expandedPoeEnrollmentId = null;
 let expandedEnquiryId = null;
 let poeCourseFilterInitialized = false;
 
-const dataLoaded = { attendance:false, lessons:false, sessions:false, topics:false, modules:false, facilitators:false, courses:false, learners:false, enrollments:false, poeItems:false, poeStatus:false, enquiries:false, applications:false, announcements:false, messages:false, interventions:false, verifiers:false, verifierAssignments:false, smes:false, smeAssignments:false, alerts:false };
+const dataLoaded = { attendance:false, lessons:false, sessions:false, topics:false, modules:false, facilitators:false, courses:false, learners:false, enrollments:false, poeItems:false, poeStatus:false, enquiries:false, applications:false, announcements:false, messages:false, interventions:false, verifiers:false, verifierAssignments:false, smes:false, smeAssignments:false, alerts:false, learningMaterials:false };
 function allDataLoaded(){
   return dataLoaded.facilitators && dataLoaded.courses && dataLoaded.learners && dataLoaded.enrollments &&
     dataLoaded.poeItems && dataLoaded.poeStatus && dataLoaded.enquiries && dataLoaded.applications && dataLoaded.announcements && dataLoaded.messages && dataLoaded.interventions &&
@@ -2635,6 +2772,12 @@ function startDataListeners(){
     dataLoaded.alerts = true;
     renderAllPages();
   }, (err) => loadFailed('lmis_alerts', 'alerts', err));
+
+  onValue(ref(db, 'lmis_learning_materials'), (snap) => {
+    cachedLearningMaterials = snap.val() || {};
+    dataLoaded.learningMaterials = true;
+    renderAllPages();
+  }, (err) => loadFailed('lmis_learning_materials', 'learningMaterials', err));
 }
 
 // Every listener calls this so that whichever data source finishes loading
@@ -2659,6 +2802,7 @@ function renderAllPages(){
   renderCalendarPage();
   renderReportsPage();
   renderAlertsPage();
+  renderMaterialsPage();
   scheduleAlertScan();
 }
 
@@ -2994,6 +3138,11 @@ function renderCourseSelects(){
   enquiryFilterEl.innerHTML = '<option value="">Any course interest</option>' + opts;
   if (prevEnquiryFilter && cachedCourses[prevEnquiryFilter]) enquiryFilterEl.value = prevEnquiryFilter;
   document.getElementById('announcement-course').innerHTML = '<option value="">All learners</option>' + opts;
+  document.getElementById('material-course').innerHTML = opts || '<option value="">Add a course first</option>';
+  const matFilterEl = document.getElementById('filter-material-course');
+  const prevMatFilter = matFilterEl.value;
+  matFilterEl.innerHTML = '<option value="">All courses</option>' + opts;
+  if (prevMatFilter && cachedCourses[prevMatFilter]) matFilterEl.value = prevMatFilter;
 }
 
 function renderFacilitatorSelects(){
@@ -6407,6 +6556,229 @@ function renderAlertsPage(){
 })();
 
 let currentAuthUser = null;
+
+// ---------------- LEARNING MATERIALS ----------------
+const MATERIAL_KIND_LABELS = { video:'Video', document:'Document', image:'Image' };
+const MATERIAL_KIND_ICONS = {
+  video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.2v5.6l4.6-2.8L10 9.2Z"/></svg>',
+  document: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
+  image: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 4.5-4.5 3.2 3.2 3-3L20 17"/></svg>',
+};
+
+function mimeKind(contentType, fileName){
+  const t = (contentType || '').toLowerCase();
+  const n = (fileName || '').toLowerCase();
+  if (t.startsWith('video/') || /\.(mp4|webm|mov|m4v|avi|mkv)$/.test(n)) return 'video';
+  if (t.startsWith('image/') || /\.(png|jpe?g|gif|webp|svg|bmp)$/.test(n)) return 'image';
+  return 'document';
+}
+
+function renderMaterialsPage(){
+  const grid = document.getElementById('materials-grid');
+  if (!grid) return;
+  const emptyEl = document.getElementById('materials-empty');
+  const emptyText = document.getElementById('materials-empty-text');
+  const summaryEl = document.getElementById('materials-summary');
+  const q = document.getElementById('material-search').value.trim().toLowerCase();
+  const cFilter = document.getElementById('filter-material-course').value;
+  const kFilter = document.getElementById('filter-material-kind').value;
+
+  if (!dataLoaded.learningMaterials){
+    grid.innerHTML = [1,2,3,4].map(() => `
+      <div class="material-card" style="cursor:default;">
+        <div class="material-thumb">${skel('100%','130px')}</div>
+        <div class="material-card-body">${skel('150px','14px')}<div style="margin-top:6px;">${skel('110px','11px')}</div></div>
+      </div>`).join('');
+    emptyEl.style.display = 'none';
+    summaryEl.textContent = '';
+    return;
+  }
+
+  let rows = Object.entries(cachedLearningMaterials).map(([id, m]) => ({ id, ...m }));
+  if (cFilter) rows = rows.filter(m => m.courseId === cFilter);
+  if (kFilter) rows = rows.filter(m => (m.kind || mimeKind(m.contentType, m.fileName)) === kFilter);
+  if (q) rows = rows.filter(m => `${m.title || ''} ${m.description || ''} ${m.fileName || ''}`.toLowerCase().includes(q));
+  rows.sort((a, b) => (b.uploadedAt || 0) - (a.uploadedAt || 0));
+
+  summaryEl.textContent = rows.length ? `${rows.length} material${rows.length === 1 ? '' : 's'}` : '';
+  grid.innerHTML = '';
+  if (!rows.length){
+    emptyEl.style.display = 'block';
+    emptyText.textContent = Object.keys(cachedLearningMaterials).length
+      ? 'No materials match this filter.'
+      : 'No learning materials yet — upload the first one.';
+    return;
+  }
+  emptyEl.style.display = 'none';
+
+  rows.forEach(m => {
+    const kind = m.kind || mimeKind(m.contentType, m.fileName);
+    const course = cachedCourses[m.courseId];
+    const lesson = m.lessonId ? cachedLessons[m.lessonId] : null;
+    const thumb = kind === 'image' && m.url
+      ? `<img src="${escapeHtml(m.url)}" alt="" loading="lazy">`
+      : MATERIAL_KIND_ICONS[kind] || MATERIAL_KIND_ICONS.document;
+    const card = document.createElement('div');
+    card.className = 'material-card';
+    card.innerHTML = `
+      <div class="material-thumb">
+        ${thumb}
+        <span class="pill ${kind}">${MATERIAL_KIND_LABELS[kind] || 'Material'}</span>
+      </div>
+      <div class="material-card-body">
+        <strong>${escapeHtml(m.title || m.fileName || 'Untitled material')}</strong>
+        <span class="sub">${escapeHtml(course ? (course.title || '') : 'Unknown course')}${lesson ? ' · ' + escapeHtml(lesson.title || '') : ''}</span>
+        <span class="sub">${m.visibleToLearners === false ? 'Hidden from learners' : 'Visible to learners'} · ${escapeHtml(formatFileSize(m.size) || '—')}</span>
+      </div>
+      <div class="material-card-foot">
+        <span class="sub">${escapeHtml(timeAgo(m.uploadedAt))}</span>
+        <div class="iv-actions">
+          <a class="iv-icon-btn" href="${escapeHtml(m.url || '#')}" target="_blank" rel="noopener" title="Open">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M19 14v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h5"/></svg>
+          </a>
+          <button class="iv-icon-btn iv-delete" data-id="${escapeHtml(m.id)}" title="Delete">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M6 7l1 13a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-13"/></svg>
+          </button>
+        </div>
+      </div>`;
+    card.addEventListener('click', (ev) => {
+      if (ev.target.closest('.iv-actions')) return;
+      openMaterialPreview(m.id);
+    });
+    grid.appendChild(card);
+  });
+
+  grid.querySelectorAll('.iv-delete').forEach(btn => {
+    btn.addEventListener('click', async (ev) => {
+      ev.stopPropagation();
+      const mat = cachedLearningMaterials[btn.dataset.id];
+      if (!mat) return;
+      if (!confirm('Delete this material?')) return;
+      btn.disabled = true;
+      await withDataOverlay('Deleting…', async () => {
+        if (mat.path){
+          try { await deleteObject(sRef(storage, mat.path)); } catch (err) { console.error('Storage delete failed', err); }
+        }
+        await remove(ref(db, `lmis_learning_materials/${btn.dataset.id}`));
+      });
+    });
+  });
+}
+
+function openMaterialPreview(id){
+  const m = cachedLearningMaterials[id];
+  if (!m) return;
+  const kind = m.kind || mimeKind(m.contentType, m.fileName);
+  const course = cachedCourses[m.courseId];
+  const lesson = m.lessonId ? cachedLessons[m.lessonId] : null;
+  document.getElementById('material-preview-title').textContent = m.title || m.fileName || 'Material';
+  document.getElementById('material-preview-meta').textContent =
+    `${MATERIAL_KIND_LABELS[kind] || 'Material'} · ${course ? (course.title || '') : 'Unknown course'}${lesson ? ' · ' + (lesson.title || '') : ''}` +
+    (m.description ? ' — ' + m.description : '');
+  const body = document.getElementById('material-preview-body');
+  if (kind === 'image'){
+    body.innerHTML = `<img src="${escapeHtml(m.url || '')}" alt="${escapeHtml(m.title || '')}">`;
+  } else if (kind === 'video'){
+    body.innerHTML = `<video controls preload="metadata" src="${escapeHtml(m.url || '')}"></video>`;
+  } else {
+    body.innerHTML = `<div class="material-preview-doc">${MATERIAL_KIND_ICONS.document}<div>${escapeHtml(m.fileName || 'Document')}<br>${escapeHtml(formatFileSize(m.size))}${m.contentType ? ' · ' + escapeHtml(m.contentType) : ''}</div></div>`;
+  }
+  const openLink = document.getElementById('material-preview-open');
+  openLink.href = m.url || '#';
+  openModal('material-preview-overlay');
+}
+
+// ---- filters + modal wiring ----
+document.getElementById('material-search').addEventListener('input', renderMaterialsPage);
+document.getElementById('filter-material-course').addEventListener('change', renderMaterialsPage);
+document.getElementById('filter-material-kind').addEventListener('change', renderMaterialsPage);
+
+function refreshMaterialLessonSelect(selectedLesson){
+  const courseId = document.getElementById('material-course').value;
+  const sel = document.getElementById('material-lesson');
+  sel.innerHTML = courseId ? sessionLessonOptions(courseId) : '<option value="">No specific lesson</option>';
+  sel.value = selectedLesson && cachedLessons[selectedLesson] ? selectedLesson : '';
+}
+document.getElementById('material-course').addEventListener('change', () => refreshMaterialLessonSelect());
+
+document.getElementById('open-material-modal').addEventListener('click', () => {
+  document.getElementById('material-modal-title').textContent = 'Add learning material';
+  document.getElementById('material-form').reset();
+  document.getElementById('material-visible').checked = true;
+  document.getElementById('material-kind').value = 'video';
+  document.getElementById('material-upload-progress').style.display = 'none';
+  document.getElementById('material-file-hint').textContent = 'Videos, documents (PDF, Word, Excel…) or images.';
+  refreshMaterialLessonSelect();
+  openModal('material-modal-overlay');
+});
+
+document.getElementById('material-file').addEventListener('change', (e) => {
+  const file = e.target.files && e.target.files[0];
+  const hint = document.getElementById('material-file-hint');
+  if (!file){ hint.textContent = 'Videos, documents (PDF, Word, Excel…) or images.'; return; }
+  const kind = mimeKind(file.type, file.name);
+  document.getElementById('material-kind').value = kind;
+  hint.textContent = `${file.name} · ${formatFileSize(file.size)} · detected as ${MATERIAL_KIND_LABELS[kind] || 'document'}`;
+});
+
+document.getElementById('material-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const fileInput = document.getElementById('material-file');
+  const file = fileInput.files && fileInput.files[0];
+  const courseId = document.getElementById('material-course').value;
+  if (!file){ alert('Choose a file to upload.'); return; }
+  if (!courseId){ alert('Pick a course first.'); return; }
+
+  const title = document.getElementById('material-title').value.trim() || file.name;
+  const kind = document.getElementById('material-kind').value;
+  const lessonId = document.getElementById('material-lesson').value;
+  const description = document.getElementById('material-description').value.trim();
+  const visibleToLearners = document.getElementById('material-visible').checked;
+
+  const progressWrap = document.getElementById('material-upload-progress');
+  const progressFill = document.getElementById('material-upload-progress-fill');
+  const progressLabel = document.getElementById('material-upload-progress-label');
+  progressWrap.style.display = 'block';
+  progressFill.style.width = '0%';
+
+  await submitWithSpinner(e.target, 'Uploading…', async () => {
+    const materialRef = push(ref(db, 'lmis_learning_materials'));
+    const materialId = materialRef.key;
+    const path = `learning_materials/${materialId}_${file.name}`;
+    const fileRef = sRef(storage, path);
+    const task = uploadBytesResumable(fileRef, file);
+    await new Promise((resolve, reject) => {
+      task.on('state_changed',
+        (snap) => {
+          const pct = Math.round((snap.bytesTransferred / snap.totalBytes) * 100);
+          progressFill.style.width = pct + '%';
+          progressLabel.textContent = `Uploading ${file.name} (${pct}%)`;
+        },
+        (err) => { console.error('Upload failed', err); reject(err); },
+        async () => {
+          try {
+            const url = await getDownloadURL(fileRef);
+            await set(materialRef, {
+              title, description, kind, courseId, lessonId,
+              visibleToLearners,
+              fileName: file.name,
+              url, path,
+              size: file.size,
+              contentType: file.type || '',
+              uploadedAt: Date.now()
+            });
+            resolve();
+          } catch (err) { reject(err); }
+        }
+      );
+    });
+  });
+
+  progressWrap.style.display = 'none';
+  progressFill.style.width = '0%';
+  e.target.reset();
+  closeModal('material-modal-overlay');
+});
 
 // ---------------- helpers ----------------
 function escapeHtml(str){
